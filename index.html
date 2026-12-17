@@ -1,0 +1,3242 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FLASH MARKET — Premium Game Accounts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-0:#07070b;
+    --bg-1:#0d0d14;
+    --bg-2:#12121c;
+    --glass:rgba(255,255,255,.045);
+    --glass-strong:rgba(255,255,255,.08);
+    --stroke:rgba(255,255,255,.09);
+    --stroke-hi:rgba(255,255,255,.18);
+    --txt:#f4f4f8;
+    --txt-dim:#9a9ab0;
+    --txt-mute:#5a5a70;
+    --accent:#7c5cff;
+    --accent-2:#00e5ff;
+    --accent-3:#ff4d8d;
+    --ok:#22e57a;
+    --warn:#ffb300;
+    --danger:#ff4d6d;
+    --radius:22px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%}
+  body{
+    font-family:'Inter',system-ui,sans-serif;
+    background:var(--bg-0);
+    color:var(--txt);
+    min-height:100vh;
+    overflow-x:hidden;
+    position:relative;
+    -webkit-user-select:none;
+    -moz-user-select:none;
+    -ms-user-select:none;
+    user-select:none;
+    -webkit-touch-callout:none;
+    -webkit-user-drag:none;
+  }
+  input, textarea, [contenteditable="true"]{
+    -webkit-user-select:text !important;
+    user-select:text !important;
+  }
+  body::before,body::after{
+    content:'';position:fixed;border-radius:50%;filter:blur(120px);
+    pointer-events:none;z-index:0;opacity:.5;
+  }
+  body::before{
+    width:520px;height:520px;
+    background:radial-gradient(circle,var(--accent),transparent 65%);
+    top:-180px;left:-120px;
+    animation:float1 14s ease-in-out infinite;
+  }
+  body::after{
+    width:560px;height:560px;
+    background:radial-gradient(circle,var(--accent-2),transparent 65%);
+    bottom:-220px;right:-160px;
+    animation:float2 18s ease-in-out infinite;
+  }
+  @keyframes float1{50%{transform:translate(60px,50px) scale(1.1)}}
+  @keyframes float2{50%{transform:translate(-70px,-40px) scale(1.15)}}
+  .grid-overlay{
+    position:fixed;inset:0;z-index:0;pointer-events:none;
+    background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),
+                     linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
+    background-size:52px 52px;
+    mask-image:radial-gradient(ellipse at center,#000 20%,transparent 78%);
+    -webkit-mask-image:radial-gradient(ellipse at center,#000 20%,transparent 78%);
+  }
+
+  /* ===== SHIELD / NOSCRIPT ===== */
+  #secureShield{
+    position:fixed;inset:0;z-index:99999;
+    background:rgba(7,7,11,.97);
+    backdrop-filter:blur(10px);
+    display:none;align-items:center;justify-content:center;
+    padding:24px;text-align:center;
+    color:#f4f4f8;font-family:'Inter',system-ui,sans-serif;
+  }
+  #secureShield.show{display:flex}
+  #secureShield .box{
+    max-width:380px;padding:28px 24px;border-radius:20px;
+    background:rgba(255,255,255,.05);border:1px solid rgba(255,77,109,.4);
+    box-shadow:0 30px 80px -20px rgba(0,0,0,.9);
+  }
+  #secureShield h2{font-size:18px;font-weight:800;margin-bottom:10px;color:#ff8a9c}
+  #secureShield p{font-size:13.5px;color:#9a9ab0;line-height:1.6}
+
+  /* ===== ONBOARDING / WELCOME SLIDER ===== */
+  #welcomeScreen{
+    position:fixed;inset:0;z-index:50;
+    display:flex;flex-direction:column;
+    overflow:hidden;
+    background:var(--bg-0);
+    transition:opacity .5s ease, transform .5s ease;
+  }
+  #welcomeScreen.hide{
+    opacity:0;transform:scale(1.03);pointer-events:none;
+  }
+  #welcomeBg{
+    position:absolute;inset:0;z-index:0;
+    background-size:cover;background-position:center;
+    background-color:#0a0a14;
+    /* BACKGROUND WELCOME — LINK CATBOX KAMU */
+    background-image:url('https://files.catbox.moe/75r6ji.png');
+    filter:brightness(.38) saturate(1.15);
+    transition:background-image .6s ease;
+  }
+  #welcomeBg::after{
+    content:'';position:absolute;inset:0;
+    background:
+      radial-gradient(ellipse at 20% 20%,rgba(124,92,255,.35),transparent 60%),
+      radial-gradient(ellipse at 80% 80%,rgba(0,229,255,.28),transparent 60%),
+      linear-gradient(180deg,rgba(7,7,11,.4),rgba(7,7,11,.92));
+  }
+  .welcome-top{
+    position:relative;z-index:2;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:20px 22px;
+  }
+  .welcome-logo{
+    display:inline-flex;align-items:center;gap:9px;
+    padding:8px 14px;border-radius:999px;
+    background:rgba(10,10,18,.55);backdrop-filter:blur(14px);
+    -webkit-backdrop-filter:blur(14px);
+    border:1px solid var(--stroke);
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;font-weight:700;letter-spacing:.12em;
+    color:#fff;
+  }
+  .welcome-logo .ic{
+    font-size:16px;color:var(--accent-2);
+    text-shadow:0 0 12px var(--accent-2);
+  }
+  .welcome-skip{
+    background:rgba(255,255,255,.06);
+    border:1px solid var(--stroke);
+    color:var(--txt-dim);
+    padding:8px 14px;border-radius:999px;
+    font-family:inherit;font-size:12px;font-weight:600;
+    cursor:pointer;transition:.2s;
+  }
+  .welcome-skip:hover{color:#fff;background:rgba(255,255,255,.12);border-color:var(--stroke-hi)}
+
+  .welcome-track{
+    position:relative;z-index:2;
+    flex:1;display:flex;
+    transition:transform .55s cubic-bezier(.22,1,.36,1);
+    will-change:transform;
+  }
+  .welcome-slide{
+    min-width:100%;height:100%;
+    display:flex;flex-direction:column;
+    align-items:center;justify-content:center;
+    padding:10px 26px 40px;
+    text-align:center;
+  }
+  .slide-content{
+    max-width:520px;width:100%;
+  }
+  .slide-icon{
+    width:74px;height:74px;border-radius:22px;
+    margin:0 auto 22px;
+    display:flex;align-items:center;justify-content:center;
+    font-size:32px;
+    background:linear-gradient(135deg,rgba(124,92,255,.35),rgba(0,229,255,.3));
+    border:1px solid rgba(255,255,255,.16);
+    box-shadow:0 20px 50px -18px rgba(124,92,255,.7),
+               inset 0 1px 0 rgba(255,255,255,.15);
+    backdrop-filter:blur(12px);
+    animation:floatIcon 4s ease-in-out infinite;
+  }
+  @keyframes floatIcon{50%{transform:translateY(-6px)}}
+  .slide-tag{
+    display:inline-block;
+    font-family:'JetBrains Mono',monospace;
+    font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--accent-2);
+    padding:5px 12px;border-radius:999px;
+    background:rgba(0,229,255,.1);
+    border:1px solid rgba(0,229,255,.3);
+    margin-bottom:14px;
+  }
+  .slide-title{
+    font-size:clamp(22px,6vw,34px);
+    font-weight:800;letter-spacing:-.02em;line-height:1.15;
+    margin-bottom:14px;
+    background:linear-gradient(100deg,#fff 10%,#b9b9ff 55%,#6ee9ff 95%);
+    -webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent;
+  }
+  .slide-desc{
+    font-size:14.5px;line-height:1.7;
+    color:#d4d4e6;
+    margin-bottom:20px;
+    font-weight:400;
+  }
+  .slide-desc b{color:#fff;font-weight:700}
+  .slide-games{
+    display:flex;flex-wrap:wrap;gap:8px;justify-content:center;
+    margin-top:8px;
+  }
+  .game-pill{
+    display:inline-flex;align-items:center;gap:6px;
+    padding:8px 14px;border-radius:999px;
+    background:rgba(255,255,255,.07);
+    border:1px solid var(--stroke-hi);
+    font-size:12.5px;font-weight:600;color:#fff;
+    backdrop-filter:blur(10px);
+    animation:pillIn .5s cubic-bezier(.22,1,.36,1) both;
+  }
+  .game-pill:nth-child(1){animation-delay:.05s}
+  .game-pill:nth-child(2){animation-delay:.12s}
+  .game-pill:nth-child(3){animation-delay:.19s}
+  .game-pill:nth-child(4){animation-delay:.26s}
+  @keyframes pillIn{from{opacity:0;transform:translateY(10px) scale(.9)}to{opacity:1;transform:none}}
+  .game-pill .em{font-size:14px}
+
+  .slide-points{
+    display:flex;flex-direction:column;gap:10px;
+    text-align:left;margin-top:6px;
+  }
+  .point-row{
+    display:flex;align-items:flex-start;gap:12px;
+    padding:12px 14px;border-radius:14px;
+    background:rgba(255,255,255,.045);
+    border:1px solid var(--stroke);
+    backdrop-filter:blur(10px);
+  }
+  .point-row .ico{
+    width:30px;height:30px;border-radius:9px;
+    flex-shrink:0;
+    display:flex;align-items:center;justify-content:center;
+    font-size:15px;
+    background:linear-gradient(135deg,var(--accent),var(--accent-2));
+    color:#0a0a12;
+    box-shadow:0 6px 16px -4px rgba(124,92,255,.6);
+  }
+  .point-row .txt{font-size:13px;line-height:1.5;color:#dcdcf0}
+  .point-row .txt b{color:#fff}
+
+  .creator-card{
+    display:flex;align-items:center;gap:14px;
+    padding:16px;border-radius:18px;
+    background:linear-gradient(135deg,rgba(255,179,0,.12),rgba(124,92,255,.12));
+    border:1px solid rgba(255,179,0,.35);
+    margin-top:6px;
+    text-align:left;
+    backdrop-filter:blur(12px);
+  }
+  .creator-avatar{
+    width:52px;height:52px;border-radius:16px;
+    background:linear-gradient(135deg,var(--accent-3),var(--accent));
+    display:flex;align-items:center;justify-content:center;
+    font-family:'JetBrains Mono',monospace;
+    font-size:20px;font-weight:800;color:#fff;
+    box-shadow:0 10px 26px -8px rgba(255,77,141,.6);
+    flex-shrink:0;
+  }
+  .creator-info .name{
+    font-size:15px;font-weight:800;color:#fff;
+    letter-spacing:.02em;
+  }
+  .creator-info .sub{
+    font-size:12px;color:#ffd98a;margin-top:2px;
+  }
+
+  .welcome-bottom{
+    position:relative;z-index:3;
+    display:flex;align-items:center;justify-content:space-between;
+    gap:14px;
+    padding:0 22px 28px;
+  }
+  .w-nav-btn{
+    width:52px;height:52px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    border:1px solid var(--stroke-hi);
+    background:rgba(10,10,18,.65);
+    backdrop-filter:blur(14px);
+    -webkit-backdrop-filter:blur(14px);
+    color:#fff;cursor:pointer;font-size:20px;font-weight:700;
+    transition:transform .2s,background .2s,opacity .2s,border-color .2s;
+    flex-shrink:0;
+  }
+  .w-nav-btn:hover{background:rgba(124,92,255,.6);border-color:rgba(124,92,255,.9);transform:scale(1.07)}
+  .w-nav-btn:active{transform:scale(.94)}
+  .w-nav-btn.next{
+    background:linear-gradient(135deg,var(--accent-2),var(--accent),var(--accent-3));
+    background-size:200% 100%;
+    border-color:transparent;
+    color:#0a0a12;
+    box-shadow:0 10px 26px -8px rgba(124,92,255,.7);
+  }
+  .w-nav-btn.next:hover{background-position:100% 0}
+  .w-nav-btn:disabled, .w-nav-btn.hidden{opacity:0;pointer-events:none}
+
+  .welcome-dots{
+    flex:1;display:flex;align-items:center;justify-content:center;gap:8px;
+  }
+  .welcome-dots .d{
+    width:8px;height:8px;border-radius:50%;
+    background:rgba(255,255,255,.25);
+    transition:all .3s ease;
+    cursor:pointer;
+  }
+  .welcome-dots .d.active{
+    width:26px;border-radius:999px;
+    background:linear-gradient(90deg,var(--accent-2),var(--accent));
+    box-shadow:0 0 12px rgba(0,229,255,.7);
+  }
+
+  /* ===== AUTH SCREEN ===== */
+  #authScreen{
+    position:relative;z-index:2;
+    min-height:100vh;
+    display:none;align-items:center;justify-content:center;
+    padding:24px;
+  }
+  #authScreen.show{display:flex}
+
+  .card{
+    position:relative;z-index:2;
+    width:100%;max-width:460px;
+    background:var(--glass);
+    backdrop-filter:blur(28px) saturate(160%);
+    -webkit-backdrop-filter:blur(28px) saturate(160%);
+    border:1px solid var(--stroke);
+    border-radius:var(--radius);
+    padding:38px 32px 30px;
+    box-shadow:0 30px 80px -20px rgba(0,0,0,.75),
+               inset 0 1px 0 rgba(255,255,255,.06);
+    animation:rise .8s cubic-bezier(.22,1,.36,1) both;
+  }
+  @keyframes rise{from{opacity:0;transform:translateY(24px) scale(.97)}to{opacity:1;transform:none}}
+  .card::before{
+    content:'';position:absolute;inset:0;border-radius:var(--radius);
+    padding:1px;pointer-events:none;
+    background:linear-gradient(140deg,rgba(255,255,255,.22),transparent 35%,transparent 65%,rgba(124,92,255,.35));
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+    -webkit-mask-composite:xor;mask-composite:exclude;
+  }
+  .badge{
+    display:inline-flex;align-items:center;gap:8px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--txt-dim);
+    padding:7px 13px;border-radius:999px;
+    background:rgba(255,255,255,.04);
+    border:1px solid var(--stroke);
+    margin-bottom:22px;
+  }
+  .dot{
+    width:7px;height:7px;border-radius:50%;
+    background:var(--accent-2);
+    box-shadow:0 0 12px var(--accent-2);
+    animation:pulse 1.8s ease-in-out infinite;
+  }
+  @keyframes pulse{50%{opacity:.35;transform:scale(.8)}}
+  h1{
+    font-size:clamp(24px,5vw,30px);
+    font-weight:800;letter-spacing:-.02em;line-height:1.15;
+    margin-bottom:10px;
+    background:linear-gradient(100deg,#fff 15%,#b9b9ff 55%,#6ee9ff 95%);
+    -webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent;
+  }
+  .sub{color:var(--txt-dim);font-size:14px;line-height:1.6;margin-bottom:28px;font-weight:400}
+  .field{margin-bottom:16px}
+  .field label{
+    display:block;font-size:11.5px;font-weight:600;
+    letter-spacing:.1em;text-transform:uppercase;
+    color:var(--txt-dim);margin-bottom:9px;
+  }
+  .input-wrap{position:relative}
+  input[type="email"],input[type="password"],input[type="text"],input[type="tel"],input[type="url"],input[type="number"],textarea,select{
+    width:100%;
+    padding:14px 16px;
+    font-family:inherit;font-size:14.5px;font-weight:500;
+    color:var(--txt);
+    background:rgba(255,255,255,.03);
+    border:1px solid var(--stroke);
+    border-radius:14px;
+    outline:none;
+    transition:border-color .25s,background .25s,box-shadow .25s;
+  }
+  textarea{min-height:90px;resize:vertical;line-height:1.5}
+  input::placeholder,textarea::placeholder{color:var(--txt-mute)}
+  input:focus,textarea:focus{
+    border-color:rgba(124,92,255,.7);
+    background:rgba(124,92,255,.06);
+    box-shadow:0 0 0 4px rgba(124,92,255,.13);
+  }
+  .toggle{
+    position:absolute;right:12px;top:50%;transform:translateY(-50%);
+    background:none;border:none;color:var(--txt-dim);
+    cursor:pointer;font-size:12px;font-weight:600;
+    padding:6px 9px;border-radius:8px;
+    transition:color .2s,background .2s;
+  }
+  .toggle:hover{color:var(--txt);background:rgba(255,255,255,.06)}
+  .row{
+    display:flex;align-items:center;justify-content:space-between;
+    margin:6px 0 24px;font-size:13px;
+  }
+  .row a{color:var(--accent-2);text-decoration:none;font-weight:500;transition:opacity .2s;cursor:pointer}
+  .row a:hover{opacity:.75}
+  .check{display:flex;align-items:center;gap:8px;color:var(--txt-dim);cursor:pointer;user-select:none}
+  .check input{
+    appearance:none;-webkit-appearance:none;
+    width:17px;height:17px;border-radius:5px;
+    border:1px solid var(--stroke-hi);
+    background:rgba(255,255,255,.03);
+    cursor:pointer;position:relative;transition:.2s;
+  }
+  .check input:checked{
+    background:linear-gradient(135deg,var(--accent),var(--accent-2));
+    border-color:transparent;
+  }
+  .check input:checked::after{
+    content:'';position:absolute;left:5px;top:1.5px;
+    width:5px;height:9px;
+    border:solid #0a0a12;border-width:0 2px 2px 0;
+    transform:rotate(42deg);
+  }
+  .btn{
+    width:100%;padding:15px;
+    font-family:inherit;font-size:14.5px;font-weight:700;letter-spacing:.01em;
+    color:#0a0a12;
+    background:linear-gradient(100deg,var(--accent-2),var(--accent),var(--accent-3));
+    background-size:200% 100%;
+    border:none;border-radius:14px;
+    cursor:pointer;
+    transition:background-position .5s,transform .18s,box-shadow .3s;
+    box-shadow:0 10px 30px -8px rgba(124,92,255,.65);
+  }
+  .btn:hover{background-position:100% 0;transform:translateY(-2px);box-shadow:0 16px 38px -8px rgba(124,92,255,.8)}
+  .btn:active{transform:translateY(0) scale(.985)}
+  .btn:disabled{opacity:.6;cursor:not-allowed;transform:none!important}
+  .btn.ghost{
+    background:rgba(255,255,255,.04);
+    color:var(--txt);
+    border:1px solid var(--stroke-hi);
+    box-shadow:none;
+  }
+  .btn.ghost:hover{background:var(--glass-strong);box-shadow:none}
+  .btn.danger{background:linear-gradient(100deg,#ff4d6d,#ff2d55);box-shadow:0 10px 30px -8px rgba(255,77,109,.65)}
+  .btn.ok{background:linear-gradient(100deg,#22e57a,#00b894);box-shadow:0 10px 30px -8px rgba(34,229,122,.6)}
+  .btn.sm{padding:10px 16px;font-size:13px;width:auto}
+  .divider{
+    display:flex;align-items:center;gap:14px;
+    margin:26px 0 20px;color:var(--txt-mute);
+    font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+  }
+  .divider::before,.divider::after{
+    content:'';flex:1;height:1px;
+    background:linear-gradient(90deg,transparent,var(--stroke),transparent);
+  }
+  .socials{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .social{
+    display:flex;align-items:center;justify-content:center;gap:9px;
+    padding:12px;font-size:13px;font-weight:600;color:var(--txt);
+    background:rgba(255,255,255,.03);
+    border:1px solid var(--stroke);
+    border-radius:13px;cursor:pointer;
+    transition:background .25s,border-color .25s,transform .2s;
+    font-family:inherit;
+  }
+  .social:hover{background:var(--glass-strong);border-color:var(--stroke-hi);transform:translateY(-2px)}
+  .social svg{width:17px;height:17px}
+  .foot{text-align:center;margin-top:26px;font-size:13px;color:var(--txt-dim)}
+  .foot a{color:var(--txt);font-weight:600;text-decoration:none;position:relative;cursor:pointer}
+  .foot a::after{
+    content:'';position:absolute;left:0;bottom:-3px;width:100%;height:1px;
+    background:linear-gradient(90deg,var(--accent-2),var(--accent));
+    transform:scaleX(0);transform-origin:left;transition:transform .3s;
+  }
+  .foot a:hover::after{transform:scaleX(1)}
+  .err-msg{color:var(--danger);font-size:12.5px;margin-top:8px;min-height:16px;display:none}
+  .err-msg.show{display:block}
+  .ok-msg{color:var(--ok);font-size:12.5px;margin-top:8px;display:none}
+  .ok-msg.show{display:block}
+
+  /* ===== APP SHELL ===== */
+  #appShell{display:none;position:relative;z-index:2;min-height:100vh;padding-bottom:96px}
+  #appShell.show{display:block}
+
+  .topbar{
+    position:sticky;top:0;z-index:20;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:14px 22px;
+    background:rgba(10,10,18,.75);
+    backdrop-filter:blur(20px);
+    -webkit-backdrop-filter:blur(20px);
+    border-bottom:1px solid var(--stroke);
+  }
+  .brand{
+    display:flex;align-items:center;gap:10px;
+    font-weight:800;font-size:16px;letter-spacing:-.01em;
+  }
+  .brand-logo{
+    width:34px;height:34px;border-radius:10px;
+    background:linear-gradient(135deg,var(--accent-2),var(--accent),var(--accent-3));
+    display:flex;align-items:center;justify-content:center;
+    font-family:'JetBrains Mono',monospace;font-weight:700;font-size:14px;color:#0a0a12;
+    box-shadow:0 6px 18px -4px rgba(124,92,255,.6);
+  }
+  .brand-name{
+    background:linear-gradient(100deg,#fff,#b9b9ff 60%,#6ee9ff);
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  }
+  .user-chip{
+    display:flex;align-items:center;gap:10px;
+    padding:7px 12px 7px 7px;border-radius:999px;
+    background:var(--glass);border:1px solid var(--stroke);
+    font-size:13px;font-weight:600;
+  }
+  .avatar{
+    width:28px;height:28px;border-radius:50%;
+    background:linear-gradient(135deg,var(--accent),var(--accent-2));
+    display:flex;align-items:center;justify-content:center;
+    font-size:12px;font-weight:700;color:#0a0a12;
+    overflow:hidden;flex-shrink:0;
+  }
+  .avatar img{width:100%;height:100%;object-fit:cover}
+  .user-chip .role{
+    font-family:'JetBrains Mono',monospace;font-size:10px;
+    padding:2px 6px;border-radius:5px;font-weight:700;letter-spacing:.05em;
+    background:rgba(124,92,255,.2);color:#b9a4ff;
+  }
+  .user-chip .role.owner{background:rgba(255,179,0,.2);color:#ffcf5c}
+
+  .view{padding:24px 22px;display:none}
+  .view.active{display:block;animation:fadein .4s ease both}
+  @keyframes fadein{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+  .section-title{
+    font-size:18px;font-weight:700;letter-spacing:-.01em;margin-bottom:14px;
+    display:flex;align-items:center;gap:10px;
+  }
+  .section-title::before{
+    content:'';width:4px;height:18px;border-radius:2px;
+    background:linear-gradient(180deg,var(--accent-2),var(--accent));
+  }
+  .section-sub{color:var(--txt-dim);font-size:13px;margin-bottom:18px;line-height:1.5}
+
+  /* Dashboard banner — background TETAP sama (gradient gelap/glass) */
+  .banner{
+    position:relative;width:100%;height:150px;
+    border-radius:18px;overflow:hidden;
+    margin-bottom:22px;
+    border:1px solid var(--stroke);
+    background:linear-gradient(120deg,rgba(124,92,255,.3),rgba(0,229,255,.25));
+    box-shadow:0 20px 50px -20px rgba(124,92,255,.5);
+  }
+  .banner img{
+    position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;z-index:1;
+    -webkit-user-drag:none;pointer-events:none;
+  }
+  .banner-overlay{
+    position:absolute;inset:0;z-index:2;
+    background:linear-gradient(100deg,rgba(7,7,11,.85) 0%,rgba(7,7,11,.3) 60%,transparent 100%);
+    display:flex;flex-direction:column;justify-content:center;
+    padding:20px 24px;
+    pointer-events:none;
+  }
+  .banner-overlay h2{
+    font-size:22px;font-weight:800;letter-spacing:-.02em;
+    background:linear-gradient(100deg,#fff,#b9b9ff 50%,#6ee9ff);
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  }
+  .banner-overlay p{font-size:13px;color:#c7c7e0;margin-top:4px}
+
+  .product-grid{
+    display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+    gap:16px;
+  }
+  .product-card{
+    position:relative;
+    background:var(--glass);
+    backdrop-filter:blur(20px);
+    -webkit-backdrop-filter:blur(20px);
+    border:1px solid var(--stroke);
+    border-radius:18px;
+    overflow:hidden;
+    transition:transform .25s,border-color .25s,box-shadow .25s;
+    display:flex;flex-direction:column;
+    cursor:pointer;
+  }
+  .product-card:hover{
+    transform:translateY(-4px);
+    border-color:var(--stroke-hi);
+    box-shadow:0 24px 50px -20px rgba(124,92,255,.5);
+  }
+  .product-gallery{
+    position:relative;
+    aspect-ratio:16/10;
+    background:#0a0a12;
+    overflow:hidden;
+  }
+  .product-gallery img{
+    width:100%;height:100%;object-fit:cover;
+    transition:transform .4s;
+    -webkit-user-drag:none;pointer-events:none;
+  }
+  .product-card:hover .product-gallery img{transform:scale(1.05)}
+  .gallery-nav{
+    position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;
+    pointer-events:none;
+  }
+  .gallery-nav button{
+    pointer-events:all;
+    width:32px;height:32px;border-radius:50%;
+    background:rgba(10,10,18,.7);border:1px solid var(--stroke-hi);
+    color:#fff;cursor:pointer;font-size:14px;
+    display:flex;align-items:center;justify-content:center;
+    margin:0 8px;transition:background .2s,transform .2s;
+  }
+  .gallery-nav button:hover{background:rgba(124,92,255,.8);transform:scale(1.1)}
+  .gallery-dots{
+    position:absolute;bottom:8px;left:50%;transform:translateX(-50%);
+    display:flex;gap:5px;
+  }
+  .gallery-dots span{
+    width:6px;height:6px;border-radius:50%;
+    background:rgba(255,255,255,.4);transition:background .2s;
+  }
+  .gallery-dots span.active{background:var(--accent-2);box-shadow:0 0 8px var(--accent-2)}
+  .stock-pill{
+    position:absolute;top:10px;right:10px;z-index:6;
+    padding:5px 10px;border-radius:999px;
+    font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;
+    background:rgba(10,10,18,.82);border:1px solid var(--stroke-hi);
+    color:#6ee9ff;backdrop-filter:blur(8px);
+  }
+  .stock-pill.out{color:#ff8a9c;border-color:rgba(255,77,109,.5)}
+  .sold-pill{
+    position:absolute;top:10px;left:10px;z-index:6;
+    padding:5px 10px;border-radius:999px;
+    font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;
+    background:rgba(34,229,122,.16);border:1px solid rgba(34,229,122,.4);
+    color:#6effa8;backdrop-filter:blur(8px);
+  }
+  .product-body{padding:14px 14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+  .product-toprow{
+    display:flex;align-items:center;justify-content:space-between;gap:8px;
+  }
+  .product-label{
+    display:inline-block;font-family:'JetBrains Mono',monospace;
+    font-size:10px;letter-spacing:.1em;text-transform:uppercase;
+    padding:4px 8px;border-radius:6px;
+    background:rgba(124,92,255,.18);color:#b9a4ff;
+    align-self:flex-start;
+    max-width:70%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  }
+  .product-name{font-size:15px;font-weight:700;line-height:1.3}
+  .product-seller{
+    font-size:11.5px;color:var(--txt-dim);
+    display:flex;align-items:center;gap:5px;
+  }
+  .product-seller b{color:#d4d4ea;font-weight:600}
+  .product-desc{font-size:12.5px;color:var(--txt-dim);line-height:1.5;flex:1}
+  .product-price{
+    font-size:20px;font-weight:800;letter-spacing:-.02em;
+    background:linear-gradient(100deg,#00e5ff,#7c5cff);
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  }
+  .product-price small{font-size:12px;color:var(--txt-dim);-webkit-text-fill-color:var(--txt-dim);font-weight:500}
+  .wa-btn{
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    width:100%;padding:12px;border-radius:11px;
+    background:linear-gradient(135deg,#25d366,#128c7e);
+    color:#fff;font-weight:700;font-size:13.5px;
+    text-decoration:none;border:none;cursor:pointer;
+    transition:transform .18s,box-shadow .25s;
+    box-shadow:0 8px 22px -8px rgba(37,211,102,.6);
+    font-family:inherit;
+    pointer-events:auto;position:relative;z-index:10;
+    touch-action:manipulation;
+  }
+  .wa-btn:hover{transform:translateY(-2px);box-shadow:0 14px 30px -8px rgba(37,211,102,.8)}
+  .wa-btn:active{transform:scale(.97)}
+  .wa-btn.disabled{
+    background:rgba(255,255,255,.06);
+    color:var(--txt-mute);
+    box-shadow:none;pointer-events:none;cursor:not-allowed;
+  }
+  .wa-btn svg{width:16px;height:16px;flex-shrink:0}
+  .empty-state{
+    text-align:center;padding:50px 20px;color:var(--txt-dim);
+    border:1px dashed var(--stroke);
+    border-radius:18px;
+  }
+  .empty-state h3{font-size:15px;color:var(--txt);margin-bottom:6px;font-weight:600}
+  .empty-state p{font-size:13px}
+
+  .owner-panel{
+    background:var(--glass);backdrop-filter:blur(20px);
+    -webkit-backdrop-filter:blur(20px);
+    border:1px solid var(--stroke);border-radius:18px;
+    padding:20px;margin-bottom:24px;
+  }
+  .owner-panel h3{font-size:15px;font-weight:700;margin-bottom:4px}
+  .owner-panel .hint{font-size:12px;color:var(--txt-dim);margin-bottom:16px}
+  .photo-slots{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+  .photo-slot{
+    aspect-ratio:1;border-radius:12px;
+    border:1px dashed var(--stroke-hi);
+    background:rgba(255,255,255,.02);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:6px;cursor:pointer;position:relative;overflow:hidden;
+    font-size:11px;color:var(--txt-mute);text-align:center;padding:6px;
+    transition:border-color .2s,background .2s;
+  }
+  .photo-slot:hover{border-color:var(--accent);background:rgba(124,92,255,.06)}
+  .photo-slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+  .photo-slot .rm{
+    position:absolute;top:4px;right:4px;z-index:2;
+    width:22px;height:22px;border-radius:50%;
+    background:rgba(255,77,109,.9);color:#fff;border:none;cursor:pointer;
+    font-size:12px;display:flex;align-items:center;justify-content:center;
+  }
+  .photo-slot .ic{font-size:20px;opacity:.6}
+  .photo-modes{display:flex;gap:8px;margin-bottom:10px}
+  .photo-mode{
+    flex:1;padding:8px;border-radius:10px;font-size:12px;font-weight:600;
+    background:rgba(255,255,255,.03);border:1px solid var(--stroke);
+    color:var(--txt-dim);cursor:pointer;transition:.2s;font-family:inherit;
+  }
+  .photo-mode.active{background:rgba(124,92,255,.2);border-color:rgba(124,92,255,.6);color:#fff}
+  .url-input-row{display:none;gap:8px;margin-bottom:10px}
+  .url-input-row.show{display:flex}
+  .url-input-row input{flex:1}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .form-actions{display:flex;gap:10px;margin-top:16px}
+  .form-actions .btn{flex:1}
+
+  .owner-card-actions{
+    display:flex;gap:8px;margin-top:4px;
+  }
+  .owner-card-actions .btn{padding:9px 10px;font-size:12px;border-radius:10px;width:auto;flex:1}
+  .stock-editor{
+    display:flex;align-items:center;gap:6px;
+    background:rgba(255,255,255,.04);
+    border:1px solid var(--stroke);
+    border-radius:10px;padding:4px 6px;
+  }
+  .stock-editor button{
+    width:26px;height:26px;border-radius:7px;
+    background:rgba(255,255,255,.08);border:1px solid var(--stroke-hi);
+    color:var(--txt);font-weight:700;cursor:pointer;font-size:14px;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .stock-editor button:hover{background:var(--accent);color:#0a0a12}
+  .stock-editor input{
+    width:44px;text-align:center;padding:4px;font-size:13px;font-weight:700;
+    background:transparent;border:none;color:#6ee9ff;outline:none;
+  }
+
+  .saved-numbers-box{
+    display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;
+  }
+  .saved-chip{
+    display:inline-flex;align-items:center;gap:6px;
+    padding:7px 10px;border-radius:10px;
+    background:rgba(0,229,255,.12);border:1px solid rgba(0,229,255,.35);
+    color:#6ee9ff;font-size:12px;font-weight:600;
+    cursor:pointer;transition:.2s;font-family:'JetBrains Mono',monospace;
+  }
+  .saved-chip:hover{background:rgba(0,229,255,.25);transform:translateY(-2px)}
+  .saved-chip .x{
+    width:16px;height:16px;border-radius:50%;
+    background:rgba(255,77,109,.8);color:#fff;border:none;cursor:pointer;
+    font-size:10px;display:flex;align-items:center;justify-content:center;
+    margin-left:2px;
+  }
+  .save-number-row{
+    display:flex;align-items:center;gap:10px;margin-top:10px;
+    padding:10px 12px;border-radius:12px;
+    background:rgba(255,255,255,.03);border:1px solid var(--stroke);
+    font-size:12.5px;color:var(--txt-dim);
+  }
+  .save-number-row input[type="checkbox"]{
+    appearance:none;-webkit-appearance:none;
+    width:17px;height:17px;border-radius:5px;
+    border:1px solid var(--stroke-hi);background:rgba(255,255,255,.03);
+    cursor:pointer;position:relative;flex-shrink:0;
+  }
+  .save-number-row input[type="checkbox"]:checked{
+    background:linear-gradient(135deg,var(--accent),var(--accent-2));
+    border-color:transparent;
+  }
+  .save-number-row input[type="checkbox"]:checked::after{
+    content:'';position:absolute;left:5px;top:1.5px;
+    width:5px;height:9px;border:solid #0a0a12;border-width:0 2px 2px 0;
+    transform:rotate(42deg);
+  }
+
+  .chat-layout{
+    display:grid;grid-template-columns:240px 1fr;gap:16px;
+    height:calc(100vh - 200px);min-height:420px;
+  }
+  .chat-users{
+    background:var(--glass);backdrop-filter:blur(20px);
+    -webkit-backdrop-filter:blur(20px);
+    border:1px solid var(--stroke);border-radius:18px;
+    overflow-y:auto;padding:8px;
+  }
+  .chat-users h4{
+    font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--txt-dim);padding:10px 10px 8px;
+  }
+  .chat-user{
+    display:flex;align-items:center;gap:10px;
+    padding:10px;border-radius:11px;cursor:pointer;
+    transition:background .2s;font-size:13px;
+  }
+  .chat-user:hover{background:rgba(255,255,255,.05)}
+  .chat-user.active{background:rgba(124,92,255,.18)}
+  .chat-user .avatar{width:32px;height:32px;font-size:12px}
+  .chat-user .uname{font-weight:600}
+  .chat-user .urole{font-size:10px;color:var(--txt-dim)}
+  .chat-main{
+    background:var(--glass);backdrop-filter:blur(20px);
+    -webkit-backdrop-filter:blur(20px);
+    border:1px solid var(--stroke);border-radius:18px;
+    display:flex;flex-direction:column;overflow:hidden;
+  }
+  .chat-header{
+    padding:14px 18px;border-bottom:1px solid var(--stroke);
+    display:flex;align-items:center;gap:10px;
+    font-weight:700;font-size:14px;
+  }
+  .chat-header .avatar{width:34px;height:34px}
+  .chat-messages{
+    flex:1;overflow-y:auto;padding:16px 18px;
+    display:flex;flex-direction:column;gap:10px;
+  }
+  .msg{
+    max-width:75%;padding:10px 14px;border-radius:14px;
+    font-size:13.5px;line-height:1.45;word-wrap:break-word;
+    animation:fadein .25s ease both;
+  }
+  .msg.me{
+    align-self:flex-end;
+    background:linear-gradient(135deg,var(--accent),var(--accent-2));
+    color:#0a0a12;border-bottom-right-radius:4px;
+  }
+  .msg.them{
+    align-self:flex-start;
+    background:rgba(255,255,255,.06);
+    border:1px solid var(--stroke);
+    border-bottom-left-radius:4px;
+  }
+  .msg .meta{font-size:10px;opacity:.65;margin-top:4px;display:block}
+  .chat-input-row{
+    display:flex;gap:8px;padding:12px;
+    border-top:1px solid var(--stroke);
+  }
+  .chat-input-row input{flex:1}
+  .chat-input-row button{
+    padding:0 18px;border:none;border-radius:12px;cursor:pointer;
+    background:linear-gradient(135deg,var(--accent-2),var(--accent));
+    color:#0a0a12;font-weight:700;font-size:14px;
+    transition:transform .18s;font-family:inherit;
+  }
+  .chat-input-row button:hover{transform:translateY(-2px)}
+
+  .profile-hero{
+    background:var(--glass);backdrop-filter:blur(20px);
+    -webkit-backdrop-filter:blur(20px);
+    border:1px solid var(--stroke);border-radius:18px;
+    padding:24px;text-align:center;margin-bottom:20px;
+  }
+  .profile-avatar{
+    width:90px;height:90px;border-radius:50%;
+    background:linear-gradient(135deg,var(--accent),var(--accent-2));
+    display:flex;align-items:center;justify-content:center;
+    font-size:32px;font-weight:800;color:#0a0a12;
+    margin:0 auto 14px;overflow:hidden;position:relative;
+    box-shadow:0 12px 30px -8px rgba(124,92,255,.6);
+    cursor:pointer;
+  }
+  .profile-avatar img{width:100%;height:100%;object-fit:cover;pointer-events:none}
+  .profile-avatar .edit-badge{
+    position:absolute;bottom:0;right:0;
+    width:28px;height:28px;border-radius:50%;
+    background:var(--accent-2);color:#0a0a12;
+    display:flex;align-items:center;justify-content:center;
+    font-size:13px;cursor:pointer;border:2px solid var(--bg-0);
+    z-index:3;
+  }
+  .profile-hero h2{font-size:19px;font-weight:700;margin-bottom:4px}
+  .profile-hero .pemail{font-size:13px;color:var(--txt-dim);margin-bottom:12px}
+  .profile-hero .role-badge{
+    display:inline-block;padding:4px 12px;border-radius:999px;
+    font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;
+    letter-spacing:.08em;text-transform:uppercase;
+  }
+  .role-badge.owner{background:rgba(255,179,0,.18);color:#ffcf5c;border:1px solid rgba(255,179,0,.35)}
+  .role-badge.member{background:rgba(0,229,255,.15);color:#6ee9ff;border:1px solid rgba(0,229,255,.3)}
+  .profile-panel{
+    background:var(--glass);backdrop-filter:blur(20px);
+    -webkit-backdrop-filter:blur(20px);
+    border:1px solid var(--stroke);border-radius:18px;
+    padding:20px;margin-bottom:16px;
+  }
+  .profile-panel h3{font-size:14px;font-weight:700;margin-bottom:14px}
+  .info-row{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:12px 0;border-bottom:1px solid var(--stroke);
+    font-size:13.5px;
+  }
+  .info-row:last-child{border-bottom:none}
+  .info-row .k{color:var(--txt-dim)}
+  .info-row .v{font-weight:600}
+
+  #view-detail{padding:24px 22px 110px}
+  .back-row{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+  .back-btn{
+    display:inline-flex;align-items:center;gap:7px;
+    padding:9px 14px;border-radius:12px;
+    background:rgba(255,255,255,.05);border:1px solid var(--stroke);
+    color:var(--txt);font-family:inherit;font-size:13px;font-weight:600;
+    cursor:pointer;transition:.2s;
+  }
+  .back-btn:hover{background:var(--glass-strong);border-color:var(--stroke-hi);transform:translateX(-2px)}
+  .detail-gallery{
+    position:relative;width:100%;aspect-ratio:16/10;
+    border-radius:18px;overflow:hidden;background:#0a0a12;
+    border:1px solid var(--stroke);margin-bottom:18px;
+    box-shadow:0 24px 60px -24px rgba(124,92,255,.55);
+  }
+  .detail-gallery img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+  .detail-gallery .gallery-nav button{
+    width:40px;height:40px;font-size:18px;
+    background:rgba(10,10,18,.72);
+  }
+  .detail-header{margin-bottom:18px}
+  .detail-label{
+    display:inline-block;font-family:'JetBrains Mono',monospace;
+    font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;
+    padding:5px 10px;border-radius:7px;
+    background:rgba(124,92,255,.18);color:#b9a4ff;margin-bottom:10px;
+  }
+  .detail-title{font-size:22px;font-weight:800;letter-spacing:-.02em;line-height:1.25;margin-bottom:10px}
+  .detail-price{
+    font-size:28px;font-weight:800;letter-spacing:-.03em;
+    background:linear-gradient(100deg,#00e5ff,#7c5cff);
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+    margin-bottom:14px;
+  }
+  .detail-grid{
+    display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px;
+  }
+  .detail-stat{
+    background:var(--glass);border:1px solid var(--stroke);
+    border-radius:14px;padding:14px;
+  }
+  .detail-stat .k{
+    font-size:10.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--txt-dim);margin-bottom:6px;
+  }
+  .detail-stat .v{font-size:14.5px;font-weight:700;word-break:break-word}
+  .detail-stat .v.stock{color:#6ee9ff}
+  .detail-stat .v.stock.out{color:#ff8a9c}
+  .detail-desc-box{
+    background:var(--glass);border:1px solid var(--stroke);
+    border-radius:16px;padding:18px;margin-bottom:18px;
+  }
+  .detail-desc-box h4{
+    font-size:12px;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--txt-dim);margin-bottom:10px;font-weight:600;
+  }
+  .detail-desc-box p{font-size:14px;line-height:1.65;color:#dcdcf0;white-space:pre-wrap;word-break:break-word}
+  .detail-actions{display:flex;flex-direction:column;gap:10px}
+  .detail-actions .wa-btn{padding:15px;font-size:14.5px;border-radius:14px}
+  .detail-actions .btn.danger{width:100%;padding:15px;font-size:14px;border-radius:14px}
+
+  .edit-modal{max-width:520px;max-height:90vh;overflow-y:auto}
+  .edit-modal .photo-slots{grid-template-columns:repeat(3,1fr)}
+  .edit-modal .form-row{grid-template-columns:1fr 1fr}
+
+  .banner-preview{
+    width:100%;height:120px;border-radius:14px;overflow:hidden;
+    border:1px solid var(--stroke);background:rgba(255,255,255,.03);
+    margin-bottom:12px;display:flex;align-items:center;justify-content:center;
+    color:var(--txt-mute);font-size:12px;
+  }
+  .banner-preview img{width:100%;height:100%;object-fit:cover;pointer-events:none}
+
+  .bottom-nav{
+    position:fixed;bottom:0;left:0;right:0;z-index:30;
+    display:flex;justify-content:space-around;align-items:center;
+    padding:10px 12px;
+    background:rgba(10,10,18,.85);
+    backdrop-filter:blur(24px) saturate(160%);
+    -webkit-backdrop-filter:blur(24px) saturate(160%);
+    border-top:1px solid var(--stroke);
+    box-shadow:0 -10px 40px -10px rgba(0,0,0,.6);
+  }
+  .nav-btn{
+    flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;
+    padding:8px 4px;border:none;background:none;cursor:pointer;
+    color:var(--txt-dim);font-family:inherit;font-size:10.5px;font-weight:600;
+    border-radius:12px;transition:color .2s,background .2s;position:relative;
+  }
+  .nav-btn svg{width:22px;height:22px;transition:transform .2s}
+  .nav-btn:hover{color:var(--txt)}
+  .nav-btn.active{color:var(--accent-2)}
+  .nav-btn.active svg{transform:translateY(-2px)}
+  .nav-btn.active::before{
+    content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);
+    width:24px;height:3px;border-radius:0 0 3px 3px;
+    background:linear-gradient(90deg,var(--accent-2),var(--accent));
+  }
+
+  .modal-backdrop{
+    position:fixed;inset:0;z-index:100;
+    background:rgba(5,5,10,.8);backdrop-filter:blur(8px);
+    -webkit-backdrop-filter:blur(8px);
+    display:none;align-items:center;justify-content:center;padding:20px;
+  }
+  .modal-backdrop.show{display:flex;animation:fadein .25s ease both}
+  .modal{
+    background:var(--bg-1);border:1px solid var(--stroke);
+    border-radius:20px;padding:26px;max-width:420px;width:100%;
+    box-shadow:0 30px 80px -20px rgba(0,0,0,.9);
+    animation:rise .35s cubic-bezier(.22,1,.36,1) both;
+  }
+  .modal h3{font-size:17px;font-weight:700;margin-bottom:6px}
+  .modal p{font-size:13px;color:var(--txt-dim);margin-bottom:18px;line-height:1.5}
+  .modal-actions{display:flex;gap:10px;margin-top:18px}
+  .modal-actions .btn{flex:1}
+
+  .toast{
+    position:fixed;bottom:110px;left:50%;transform:translateX(-50%) translateY(20px);
+    z-index:200;padding:12px 20px;border-radius:12px;
+    background:rgba(20,20,32,.95);border:1px solid var(--stroke-hi);
+    color:var(--txt);font-size:13px;font-weight:600;
+    box-shadow:0 20px 40px -10px rgba(0,0,0,.8);
+    opacity:0;transition:opacity .3s,transform .3s;pointer-events:none;
+    max-width:90vw;text-align:center;
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  ::-webkit-scrollbar{width:8px;height:8px}
+  ::-webkit-scrollbar-track{background:transparent}
+  ::-webkit-scrollbar-thumb{background:rgba(255,255,255,.1);border-radius:4px}
+  ::-webkit-scrollbar-thumb:hover{background:rgba(255,255,255,.2)}
+
+  @media(max-width:640px){
+    .chat-layout{grid-template-columns:1fr;height:auto}
+    .chat-users{max-height:110px;display:flex;overflow-x:auto;gap:6px;padding:8px}
+    .chat-users h4{display:none}
+    .chat-user{min-width:120px;flex-direction:column;text-align:center}
+    .chat-main{height:calc(100vh - 340px);min-height:360px}
+    .photo-slots{grid-template-columns:repeat(3,1fr)}
+    .form-row{grid-template-columns:1fr}
+    .card{padding:30px 22px 24px;border-radius:18px}
+    .socials{grid-template-columns:1fr}
+    .detail-grid{grid-template-columns:1fr}
+    .edit-modal .form-row{grid-template-columns:1fr}
+    .slide-icon{width:60px;height:60px;font-size:26px}
+    .welcome-bottom{padding:0 16px 22px}
+    .w-nav-btn{width:46px;height:46px;font-size:18px}
+  }
+  @media(max-width:420px){
+    .brand-name{display:none}
+    .banner{height:120px}
+    .banner-overlay h2{font-size:18px}
+    .detail-title{font-size:19px}
+    .detail-price{font-size:24px}
+  }
+</style>
+</head>
+<body>
+<div class="grid-overlay"></div>
+
+<!-- SECURE SHIELD -->
+<div id="secureShield">
+  <div class="box">
+    <h2>⚠ Akses Dibatasi</h2>
+    <p id="shieldMsg">Aktivitas mencurigakan terdeteksi. Tutup Developer Tools lalu refresh halaman.</p>
+  </div>
+</div>
+
+<noscript>
+  <div style="position:fixed;inset:0;z-index:99999;background:#07070b;color:#f4f4f8;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;font-family:sans-serif">
+    <div>
+      <h2 style="margin-bottom:10px">JavaScript Wajib Aktif</h2>
+      <p style="color:#9a9ab0">FLASH MARKET membutuhkan JavaScript untuk berjalan.</p>
+    </div>
+  </div>
+</noscript>
+
+<!-- ============ WELCOME / ONBOARDING 4 SLIDE ============ -->
+<div id="welcomeScreen">
+  <!-- BACKGROUND WELCOME SAJA — pakai link catbox 75r6ji.png -->
+  <div id="welcomeBg"></div>
+
+  <div class="welcome-top">
+    <div class="welcome-logo">
+      <span class="ic">&lt;/&gt;</span>
+      <span>FLASH MARKET</span>
+    </div>
+    <button type="button" class="welcome-skip" id="welcomeSkip">Lewati →</button>
+  </div>
+
+  <div class="welcome-track" id="welcomeTrack">
+    <!-- SLIDE 1: WELCOME -->
+    <div class="welcome-slide">
+      <div class="slide-content">
+        <div class="slide-icon">⚡</div>
+        <span class="slide-tag">Slide 01 · Welcome</span>
+        <h2 class="slide-title">WELCOME TO<br>FLASH MARKET</h2>
+        <p class="slide-desc">
+          Tempat jual-beli <b>akun game premium</b> paling aman, cepat, dan terpercaya di Indonesia.
+          Semua akun sudah dicek kualitasnya sebelum dijual.
+        </p>
+        <div class="slide-games">
+          <span class="game-pill"><span class="em">🎮</span> Roblox</span>
+          <span class="game-pill"><span class="em">🔥</span> Free Fire</span>
+          <span class="game-pill"><span class="em">⚔️</span> Mobile Legends</span>
+          <span class="game-pill"><span class="em">🎯</span> PUBG</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 2: KENAPA FLASH MARKET -->
+    <div class="welcome-slide">
+      <div class="slide-content">
+        <div class="slide-icon">🌟</div>
+        <span class="slide-tag">Slide 02 · Kenapa FLASH MARKET?</span>
+        <h2 class="slide-title">KENAPA HARUS<br>DI FLASH MARKET?</h2>
+        <p class="slide-desc">
+          Kami bukan sekadar marketplace — kami <b>amanah</b> dan <b>terpercaya</b>.
+        </p>
+        <div class="slide-points">
+          <div class="point-row">
+            <div class="ico">🤝</div>
+            <div class="txt"><b>Amanah & Terpercaya</b> — setiap transaksi diawasi, penjual terverifikasi.</div>
+          </div>
+          <div class="point-row">
+            <div class="ico">⚡</div>
+            <div class="txt"><b>Proses Cepat</b> — pilih akun, klik WhatsApp, transaksi langsung beres.</div>
+          </div>
+          <div class="point-row">
+            <div class="ico">💎</div>
+            <div class="txt"><b>Akun Berkualitas</b> — semua akun dicek detail sebelum dipajang.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 3: KEAMANAN 100% -->
+    <div class="welcome-slide">
+      <div class="slide-content">
+        <div class="slide-icon">🛡️</div>
+        <span class="slide-tag">Slide 03 · Keamanan</span>
+        <h2 class="slide-title">KEAMANAN<br>100% TERJAMIN</h2>
+        <p class="slide-desc">
+          Sistem kami dirancang untuk melindungi akun dan data kamu <b>24/7</b>.
+        </p>
+        <div class="slide-points">
+          <div class="point-row">
+            <div class="ico">🔒</div>
+            <div class="txt"><b>1 Akun = 1 Device</b> — akun tidak bisa dipakai dua orang sekaligus.</div>
+          </div>
+          <div class="point-row">
+            <div class="ico">🛡️</div>
+            <div class="txt"><b>Source Code Terlindungi</b> — anti-inspect & anti-copy aktif otomatis.</div>
+          </div>
+          <div class="point-row">
+            <div class="ico">✅</div>
+            <div class="txt"><b>Verifikasi Penjual</b> — hanya penjual amanah yang boleh jualan.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 4: CREATOR / THANKS -->
+    <div class="welcome-slide">
+      <div class="slide-content">
+        <div class="slide-icon">👑</div>
+        <span class="slide-tag">Slide 04 · Creator</span>
+        <h2 class="slide-title">DIBUAT OLEH<br>ROYZSTECU</h2>
+        <p class="slide-desc">
+          Terima kasih kepada <b>Tuhan Yang Maha Esa</b> atas segala rahmat-Nya,
+          serta kepada <b>semua pengguna setia FLASH MARKET</b> yang telah mendukung.
+        </p>
+        <div class="creator-card">
+          <div class="creator-avatar">R</div>
+          <div class="creator-info">
+            <div class="name">ROYZSTECU</div>
+            <div class="sub">Founder & Developer · FLASH MARKET</div>
+          </div>
+        </div>
+        <p class="slide-desc" style="margin-top:18px;font-size:13px;color:#b9b9d4">
+          Semoga FLASH MARKET menjadi jembatan rezeki yang berkah untuk kita semua. 🙏
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="welcome-bottom">
+    <button type="button" class="w-nav-btn" id="wPrev" aria-label="Sebelumnya">‹</button>
+    <div class="welcome-dots" id="wDots">
+      <span class="d active"></span>
+      <span class="d"></span>
+      <span class="d"></span>
+      <span class="d"></span>
+    </div>
+    <button type="button" class="w-nav-btn next" id="wNext" aria-label="Selanjutnya">›</button>
+  </div>
+</div>
+
+<!-- ============ AUTH SCREEN ============ -->
+<div id="authScreen">
+  <main class="card">
+    <div class="badge"><span class="dot"></span>FLASH MARKET · Secure Access</div>
+    <h1 id="authTitle">Welcome Back.</h1>
+    <p class="sub" id="authSub">Masuk ke FLASH MARKET. Akses aman, enkripsi end-to-end, zero friction.</p>
+
+    <form id="authForm" novalidate>
+      <div class="field" id="nameField" style="display:none">
+        <label for="name">Nama</label>
+        <div class="input-wrap">
+          <input type="text" id="name" placeholder="Nama kamu" autocomplete="name">
+        </div>
+      </div>
+      <div class="field">
+        <label for="email">Email</label>
+        <div class="input-wrap">
+          <input type="email" id="email" placeholder="nama@domain.com" autocomplete="email" required>
+        </div>
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <div class="input-wrap">
+          <input type="password" id="password" placeholder="••••••••••" autocomplete="current-password" required>
+          <button type="button" class="toggle" id="togglePw" aria-label="Tampilkan password">SHOW</button>
+        </div>
+      </div>
+
+      <div class="row" id="authRow">
+        <label class="check"><input type="checkbox" id="remember"> Ingat saya</label>
+        <a id="forgot">Lupa password?</a>
+      </div>
+
+      <div class="err-msg" id="authError"></div>
+      <div class="ok-msg" id="authOk"></div>
+
+      <button type="submit" class="btn" id="submitBtn">Sign In →</button>
+    </form>
+
+    <div class="divider">atau lanjut dengan</div>
+
+    <div class="socials">
+      <button type="button" class="social" data-provider="Google" id="googleBtn">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.27-4.74 3.27-8.1Z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84A11 11 0 0 0 12 23Z" fill="#34A853"/><path d="M5.84 14.1a6.6 6.6 0 0 1 0-4.2V7.06H2.18a11 11 0 0 0 0 9.88l3.66-2.84Z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1A11 11 0 0 0 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52Z" fill="#EA4335"/></svg>
+        Google
+      </button>
+      <button type="button" class="social" data-provider="GitHub" id="githubBtn">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.79 23.4c.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.34-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.11-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.65 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.6-2.81 5.62-5.49 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 12 .5Z"/></svg>
+        GitHub
+      </button>
+    </div>
+
+    <p class="foot" id="authFoot">Belum punya akun? <a id="switchAuth">Create Account</a></p>
+  </main>
+</div>
+
+<!-- ============ APP SHELL ============ -->
+<div id="appShell">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-logo">FM</div>
+      <span class="brand-name">FLASH MARKET</span>
+    </div>
+    <div class="user-chip" id="userChip">
+      <div class="avatar" id="topAvatar">U</div>
+      <span id="topName">User</span>
+      <span class="role" id="topRole">MEMBER</span>
+    </div>
+  </header>
+
+  <!-- DASHBOARD -->
+  <section class="view active" id="view-dashboard">
+    <div class="banner" id="bannerBox">
+      <img src="" alt="Banner" id="bannerImg" style="display:none" draggable="false">
+      <div class="banner-overlay">
+        <h2>FLASH MARKET</h2>
+        <p>Akun game premium · Free Fire · Mobile Legends · PUBG</p>
+      </div>
+    </div>
+
+    <div class="section-title">Akun Dijual</div>
+    <p class="section-sub">Klik produk untuk lihat detail & stock. Order langsung via WhatsApp.</p>
+
+    <div class="product-grid" id="productGrid"></div>
+    <div class="empty-state" id="emptyProducts" style="display:none">
+      <h3>Belum ada produk</h3>
+      <p>Owner belum menambahkan akun game untuk dijual.</p>
+    </div>
+  </section>
+
+  <!-- DETAIL PRODUCT -->
+  <section class="view" id="view-detail">
+    <div class="back-row">
+      <button type="button" class="back-btn" id="detailBackBtn">← Kembali</button>
+    </div>
+    <div id="detailContent"></div>
+  </section>
+
+  <!-- CHAT -->
+  <section class="view" id="view-chat">
+    <div class="section-title">Chat Publik</div>
+    <p class="section-sub">Ngobrol santai dengan semua user FLASH MARKET.</p>
+
+    <div class="chat-layout">
+      <aside class="chat-users" id="chatUsers">
+        <h4>Online</h4>
+      </aside>
+      <div class="chat-main">
+        <div class="chat-header">
+          <div class="avatar" id="chatAvatar">P</div>
+          <div>
+            <div id="chatTitle">Public Room</div>
+            <div style="font-size:11px;color:var(--txt-dim);font-weight:400" id="chatSub">Semua user FLASH MARKET</div>
+          </div>
+        </div>
+        <div class="chat-messages" id="chatMessages"></div>
+        <form class="chat-input-row" id="chatForm">
+          <input type="text" id="chatInput" placeholder="Tulis pesan..." autocomplete="off">
+          <button type="submit">Kirim</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- MY PROFILE -->
+  <section class="view" id="view-profile">
+    <div class="profile-hero">
+      <div class="profile-avatar" id="profileAvatar">
+        <span id="profileInitial">U</span>
+        <label class="edit-badge" for="avatarInput">✎</label>
+        <input type="file" id="avatarInput" accept="image/*" style="display:none">
+      </div>
+      <h2 id="profileName">User</h2>
+      <div class="pemail" id="profileEmail">user@email.com</div>
+      <span class="role-badge member" id="profileRoleBadge">MEMBER</span>
+    </div>
+
+    <div class="profile-panel">
+      <h3>Detail Akun</h3>
+      <div class="info-row"><span class="k">Username</span><span class="v" id="infoUsername">-</span></div>
+      <div class="info-row"><span class="k">Email</span><span class="v" id="infoEmail">-</span></div>
+      <div class="info-row"><span class="k">Role</span><span class="v" id="infoRole">-</span></div>
+      <div class="info-row"><span class="k">Device</span><span class="v" id="infoDevice">-</span></div>
+    </div>
+
+    <div class="profile-panel">
+      <h3>Edit Profile</h3>
+      <form id="profileForm">
+        <div class="field">
+          <label for="editName">Nama</label>
+          <input type="text" id="editName" placeholder="Nama baru">
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn sm">Simpan Nama</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="profile-panel">
+      <h3>Ganti Password</h3>
+      <form id="passwordForm">
+        <div class="field">
+          <label for="oldPw">Password Lama</label>
+          <input type="password" id="oldPw" placeholder="••••••••">
+        </div>
+        <div class="field">
+          <label for="newPw">Password Baru</label>
+          <input type="password" id="newPw" placeholder="••••••••">
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn sm">Ganti Password</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="profile-panel">
+      <h3>Bantuan CS</h3>
+      <p style="font-size:13px;color:var(--txt-dim);line-height:1.6;margin-bottom:14px">
+        Butuh bantuan? Hubungi customer service kami via WhatsApp.
+      </p>
+      <a href="https://wa.me/6281234567890?text=Halo%20CS%20FLASH%20MARKET" target="_blank" rel="noopener noreferrer" class="wa-btn" style="text-decoration:none">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.1-.2.3-.8 1-.9 1.2-.2.2-.4.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.4.5-.6.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.4.7.3 1.3.5 1.7.6.7.2 1.3.2 1.8.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.4Z"/><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/></svg>
+        Chat CS via WhatsApp
+      </a>
+    </div>
+
+    <div class="profile-panel">
+      <h3>Logout</h3>
+      <p style="font-size:13px;color:var(--txt-dim);line-height:1.6;margin-bottom:14px">
+        Keluar dari akun ini. Device akan di-unbind otomatis.
+      </p>
+      <button type="button" class="btn danger sm" id="logoutBtn">Logout</button>
+    </div>
+  </section>
+
+  <!-- PRODUCT (OWNER ONLY) -->
+  <section class="view" id="view-product">
+    <div class="section-title">Kelola Produk</div>
+    <p class="section-sub">Khusus owner. Tambah produk, edit, atur stock, atau hapus langsung. Hanya pemilik produk yang bisa mengubah.</p>
+
+    <div class="owner-panel">
+      <h3>Tambah Produk Baru</h3>
+      <p class="hint">Minimal 3 foto. Bisa dari galeri atau URL.</p>
+
+      <div class="photo-modes">
+        <button type="button" class="photo-mode active" data-mode="file">📷 Galeri</button>
+        <button type="button" class="photo-mode" data-mode="url">🔗 URL</button>
+      </div>
+
+      <div class="url-input-row" id="urlInputRow">
+        <input type="url" id="urlInput" placeholder="https://files.catbox.moe/xxx.jpg">
+        <button type="button" class="btn sm" id="addUrlBtn">Tambah</button>
+      </div>
+
+      <div class="photo-slots" id="photoSlots">
+        <div class="photo-slot" data-slot="0"><span class="ic">＋</span><span>Foto 1</span></div>
+        <div class="photo-slot" data-slot="1"><span class="ic">＋</span><span>Foto 2</span></div>
+        <div class="photo-slot" data-slot="2"><span class="ic">＋</span><span>Foto 3</span></div>
+      </div>
+      <input type="file" id="photoFileInput" accept="image/*" style="display:none">
+
+      <div class="field" style="margin-top:16px">
+        <label for="prodLabel">Label Akun</label>
+        <input type="text" id="prodLabel" placeholder="Contoh: Free Fire · Akun Sultan">
+      </div>
+
+      <div class="form-row">
+        <div class="field">
+          <label for="prodPrice">Harga</label>
+          <input type="number" id="prodPrice" placeholder="150000" min="0">
+        </div>
+        <div class="field">
+          <label for="prodStock">Jumlah Akun (Stock)</label>
+          <input type="number" id="prodStock" placeholder="1" min="1" value="1">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="prodSeller">Nama Penjual</label>
+        <input type="text" id="prodSeller" placeholder="Contoh: Royz Stecu">
+      </div>
+
+      <div class="field">
+        <label for="prodDesc">Deskripsi</label>
+        <textarea id="prodDesc" placeholder="Deskripsi akun: skin, level, rank, dll."></textarea>
+      </div>
+
+      <div class="field">
+        <label for="prodWA">Nomor WA Penjual</label>
+        <input type="tel" id="prodWA" placeholder="6281234567890">
+      </div>
+
+      <div class="saved-numbers-box" id="savedNumbersBox"></div>
+
+      <div class="save-number-row">
+        <input type="checkbox" id="saveNumberCheck" checked>
+        <label for="saveNumberCheck" style="cursor:pointer;margin:0">Simpan nomor ini untuk produk berikutnya</label>
+      </div>
+
+      <div class="form-actions">
+        <button type="button" class="btn" id="saveProductBtn">Simpan Produk</button>
+        <button type="button" class="btn ghost sm" id="resetProductBtn">Reset</button>
+      </div>
+    </div>
+
+    <div class="owner-panel">
+      <h3>Banner FLASH MARKET</h3>
+      <p class="hint">Tempel link gambar Catbox untuk background banner di Dashboard.</p>
+      <div class="banner-preview" id="bannerPreview">
+        <span>Belum ada banner</span>
+      </div>
+      <div class="field">
+        <label for="bannerUrlInput">URL Banner (Catbox)</label>
+        <input type="url" id="bannerUrlInput" placeholder="https://files.catbox.moe/xxxx.jpg">
+      </div>
+      <div class="form-actions">
+        <button type="button" class="btn" id="saveBannerBtn">Simpan Banner</button>
+        <button type="button" class="btn ghost sm" id="clearBannerBtn">Reset</button>
+      </div>
+    </div>
+
+    <div class="section-title" style="margin-top:8px">Produk Saya</div>
+    <p class="section-sub">Hanya produk milik akun ini yang bisa diedit/dihapus. Atur stock langsung atau hapus 1x klik.</p>
+    <div class="product-grid" id="ownerProductGrid"></div>
+    <div class="empty-state" id="ownerEmpty" style="display:none">
+      <h3>Belum ada produk</h3>
+      <p>Tambahkan produk baru di form atas.</p>
+    </div>
+  </section>
+
+  <!-- BOTTOM NAV -->
+  <nav class="bottom-nav" id="bottomNav">
+    <button class="nav-btn active" data-view="dashboard">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-7h-6v7H4a1 1 0 0 1-1-1V9.5Z"/></svg>
+      Dashboard
+    </button>
+    <button class="nav-btn" data-view="chat">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.5 7.2L3 21l1.8-6.5A8 8 0 1 1 21 12Z"/></svg>
+      Chat
+    </button>
+    <button class="nav-btn" data-view="profile">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+      Profile
+    </button>
+    <button class="nav-btn" data-view="product" id="navProduct" style="display:none">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18v13H3z"/><path d="M3 7l2-4h14l2 4"/><path d="M9 12h6"/></svg>
+      Produk
+    </button>
+  </nav>
+</div>
+
+<!-- MODAL KONFIRMASI -->
+<div class="modal-backdrop" id="modal">
+  <div class="modal">
+    <h3 id="modalTitle">Konfirmasi</h3>
+    <p id="modalText">Yakin?</p>
+    <div class="modal-actions">
+      <button class="btn ghost" id="modalCancel">Batal</button>
+      <button class="btn danger" id="modalConfirm">Ya</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL EDIT PRODUCT -->
+<div class="modal-backdrop" id="editModal">
+  <div class="modal edit-modal">
+    <h3>Edit Produk</h3>
+    <p>Ubah foto, label, harga, stock, penjual, deskripsi, atau nomor WA.</p>
+
+    <div class="photo-modes" style="margin-top:8px">
+      <button type="button" class="photo-mode active" data-emode="file">📷 Galeri</button>
+      <button type="button" class="photo-mode" data-emode="url">🔗 URL</button>
+    </div>
+    <div class="url-input-row" id="editUrlRow">
+      <input type="url" id="editUrlInput" placeholder="https://files.catbox.moe/xxx.jpg">
+      <button type="button" class="btn sm" id="editAddUrlBtn">Tambah</button>
+    </div>
+    <div class="photo-slots" id="editPhotoSlots">
+      <div class="photo-slot" data-eslot="0"><span class="ic">＋</span><span>Foto 1</span></div>
+      <div class="photo-slot" data-eslot="1"><span class="ic">＋</span><span>Foto 2</span></div>
+      <div class="photo-slot" data-eslot="2"><span class="ic">＋</span><span>Foto 3</span></div>
+    </div>
+    <input type="file" id="editPhotoFile" accept="image/*" style="display:none">
+
+    <div class="field" style="margin-top:12px">
+      <label for="editLabel">Label Akun</label>
+      <input type="text" id="editLabel">
+    </div>
+    <div class="form-row">
+      <div class="field">
+        <label for="editPrice">Harga</label>
+        <input type="number" id="editPrice" min="0">
+      </div>
+      <div class="field">
+        <label for="editStock">Stock</label>
+        <input type="number" id="editStock" min="0">
+      </div>
+    </div>
+    <div class="field">
+      <label for="editSeller">Nama Penjual</label>
+      <input type="text" id="editSeller">
+    </div>
+    <div class="field">
+      <label for="editDesc">Deskripsi</label>
+      <textarea id="editDesc"></textarea>
+    </div>
+    <div class="field">
+      <label for="editWA">Nomor WA Penjual</label>
+      <input type="tel" id="editWA">
+    </div>
+
+    <div class="modal-actions">
+      <button class="btn ghost" id="editCancel">Batal</button>
+      <button class="btn ok" id="editSave">Simpan Perubahan</button>
+    </div>
+  </div>
+</div>
+
+<!-- GOOGLE LOGIN MODAL -->
+<div class="modal-backdrop" id="googleModal">
+  <div class="modal">
+    <h3>Sign in with Google</h3>
+    <p>Masukkan email Google kamu untuk melanjutkan. Jika akun sudah terdaftar, wajib memasukkan password akun tersebut.</p>
+    <div class="field">
+      <label for="googleEmail">Email Google</label>
+      <input type="email" id="googleEmail" placeholder="kamu@gmail.com">
+    </div>
+    <div class="field" id="googlePasswordField" style="display:none">
+      <label for="googlePassword">Password Akun FLASH MARKET</label>
+      <input type="password" id="googlePassword" placeholder="Masukkan password akun ini">
+    </div>
+    <div class="err-msg" id="googleErr"></div>
+    <div class="modal-actions">
+      <button class="btn ghost" id="googleCancel">Batal</button>
+      <button class="btn" id="googleContinue">Lanjut</button>
+    </div>
+  </div>
+</div>
+
+<!-- GOOGLE REGISTER MODAL -->
+<div class="modal-backdrop" id="googleRegModal">
+  <div class="modal">
+    <h3>Lengkapi Akun</h3>
+    <p>Email Google kamu belum terdaftar di FLASH MARKET. Buat username & password untuk menyelesaikan pendaftaran.</p>
+    <div class="field">
+      <label for="googleRegUsername">Username</label>
+      <input type="text" id="googleRegUsername" placeholder="username unik">
+    </div>
+    <div class="field">
+      <label for="googleRegPassword">Password</label>
+      <input type="password" id="googleRegPassword" placeholder="minimal 6 karakter">
+    </div>
+    <div class="err-msg" id="googleRegErr"></div>
+    <div class="modal-actions">
+      <button class="btn ghost" id="googleRegCancel">Batal</button>
+      <button class="btn" id="googleRegSubmit">Daftar</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  'use strict';
+
+  // ==================== ANTI-THEFT ====================
+  document.addEventListener('contextmenu', function(e){ e.preventDefault(); return false; }, {capture:true});
+  document.addEventListener('keydown', function(e){
+    const key = (e.key || '').toLowerCase();
+    const ctrl = e.ctrlKey || e.metaKey;
+    if(e.key === 'F12' || e.keyCode === 123){ e.preventDefault(); return false; }
+    if(ctrl && e.shiftKey && (key === 'i' || key === 'j' || key === 'c')){ e.preventDefault(); return false; }
+    if(ctrl && (key === 'u' || key === 's' || key === 'p')){ e.preventDefault(); return false; }
+    if(e.metaKey && e.altKey && (key === 'i' || key === 'j' || key === 'c')){ e.preventDefault(); return false; }
+  }, {capture:true});
+  document.addEventListener('selectstart', function(e){
+    const t = e.target;
+    if(t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
+    e.preventDefault(); return false;
+  });
+  document.addEventListener('dragstart', function(e){ e.preventDefault(); return false; });
+  ['copy','cut'].forEach(function(evt){
+    document.addEventListener(evt, function(e){
+      const t = e.target;
+      if(t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
+      e.preventDefault(); return false;
+    });
+  });
+  let shieldShown = false;
+  function showShield(msg){
+    if(shieldShown) return; shieldShown = true;
+    const s = document.getElementById('secureShield');
+    if(msg) document.getElementById('shieldMsg').textContent = msg;
+    s.classList.add('show');
+  }
+  function hideShield(){ shieldShown = false; document.getElementById('secureShield').classList.remove('show'); }
+  function checkDevTools(){
+    const wDiff = window.outerWidth - window.innerWidth;
+    const hDiff = window.outerHeight - window.innerHeight;
+    const isDesktop = window.innerWidth > 900;
+    if(isDesktop && (wDiff > 180 || hDiff > 180)){
+      showShield('Developer Tools terdeteksi. Tutup lalu refresh halaman.');
+    } else { if(shieldShown) hideShield(); }
+  }
+  setInterval(checkDevTools, 1200);
+  try{ if(window.top !== window.self){ window.top.location = window.self.location; } }catch(e){}
+
+  // ==================== FIREBASE URL ====================
+  const FIREBASE_URL = 'https://royzstecu-63f4e-default-rtdb.asia-southeast1.firebasedatabase.app';
+
+  // ==================== STORAGE ====================
+  const LS_USERS = 'fm_local_users_v6';
+  const LS_PRODUCTS = 'fm_local_products_v6';
+  const LS_CHATS = 'fm_local_chats_v6';
+  const LS_BANNER = 'fm_banner_url_v6';
+  const LS_SAVED_NUMBERS_PREFIX = 'fm_saved_numbers_';
+  const LS_WELCOME_DONE = 'fm_welcome_done_v2';
+
+  const DB = {
+    get(k, d){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; }catch(e){ return d; } },
+    set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} },
+    del(k){ try{ localStorage.removeItem(k); }catch(e){} }
+  };
+
+  function localUsers(){ return DB.get(LS_USERS, []); }
+  function localUsersSave(arr){ DB.set(LS_USERS, arr); }
+  function localProducts(){ return DB.get(LS_PRODUCTS, []); }
+  function localProductsSave(arr){ DB.set(LS_PRODUCTS, arr); }
+  function localChats(){ return DB.get(LS_CHATS, []); }
+  function localChatsSave(arr){ DB.set(LS_CHATS, arr); }
+
+  function savedNumbersKey(email){ return LS_SAVED_NUMBERS_PREFIX + emailKey(email); }
+  function savedNumbersGet(email){
+    if(!email) return [];
+    const arr = DB.get(savedNumbersKey(email), []);
+    return Array.isArray(arr) ? arr.filter(x => typeof x === 'string' && x.trim()) : [];
+  }
+  function savedNumbersSave(email, arr){
+    if(!email) return;
+    DB.set(savedNumbersKey(email), Array.from(new Set(arr.filter(Boolean))));
+  }
+
+  // ==================== FIREBASE REST ====================
+  async function fbReq(path, opts = {}, timeoutMs = 3500){
+    const controller = new AbortController();
+    const timer = setTimeout(()=> controller.abort(), timeoutMs);
+    try{
+      const res = await fetch(FIREBASE_URL + '/' + path + '.json', {
+        ...opts, signal: controller.signal
+      });
+      clearTimeout(timer);
+      if(!res.ok) return null;
+      const text = await res.text();
+      if(!text || text === 'null') return null;
+      try{ return JSON.parse(text); }catch(e){ return null; }
+    }catch(e){
+      clearTimeout(timer);
+      return null;
+    }
+  }
+  function fbGet(path){ return fbReq(path, { method:'GET' }); }
+  function fbSet(path, data){ return fbReq(path, { method:'PUT', headers:{'Content-Type':'application/json'}, body: JSON.stringify(data) }); }
+  function fbPatch(path, data){ return fbReq(path, { method:'PATCH', headers:{'Content-Type':'application/json'}, body: JSON.stringify(data) }); }
+  function fbPush(path, data){ return fbReq(path, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(data) }); }
+  function fbDelete(path){ return fbReq(path, { method:'DELETE' }); }
+
+  function emailKey(e){ return String(e||'').toLowerCase().replace(/[^a-z0-9]/g, '_'); }
+
+  // ==================== STATE ====================
+  let mode = 'login';
+  let currentUser = null;
+  let products = [];
+  let users = [];
+  let chats = [];
+  let deviceId = getDeviceId();
+  let currentDetailId = null;
+  let detailGalleryIdx = 0;
+  let bannerUrl = DB.get(LS_BANNER, '') || '';
+  let bannerDirty = false;
+
+  let editProductId = null;
+  let editPhotos = [];
+  let editPhotoMode = 'file';
+  let editActiveSlot = 0;
+
+  const OWNER_EMAILS = ['royzstecu@gmail.com', 'valdystr@gmail.com'];
+  const OWNERS_SEED_DEFAULT_PASSWORD = {
+    'royzstecu@gmail.com': 'royz123',
+    'valdystr@gmail.com': 'valdy123'
+  };
+
+  // ==================== HELPERS ====================
+  const $ = s => document.querySelector(s);
+  const $$ = s => Array.from(document.querySelectorAll(s));
+
+  function toast(msg){
+    const t = $('#toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(t._tm);
+    t._tm = setTimeout(()=> t.classList.remove('show'), 2600);
+  }
+
+  function confirmModal(title, text, onConfirm){
+    $('#modalTitle').textContent = title;
+    $('#modalText').textContent = text;
+    $('#modal').classList.add('show');
+    const cancel = $('#modalCancel'), ok = $('#modalConfirm');
+    const close = ()=>{ $('#modal').classList.remove('show'); cancel.onclick=null; ok.onclick=null; };
+    cancel.onclick = close;
+    ok.onclick = ()=>{ close(); onConfirm(); };
+  }
+
+  function getDeviceId(){
+    let id = DB.get('fm_device', null);
+    if(!id){
+      id = 'DEV-' + Math.random().toString(36).slice(2,10).toUpperCase() + '-' + Date.now().toString(36).toUpperCase();
+      DB.set('fm_device', id);
+    }
+    return id;
+  }
+
+  function fmtPrice(n){ return 'Rp ' + Number(n||0).toLocaleString('id-ID'); }
+
+  function timeAgo(ts){
+    const s = Math.floor((Date.now() - (ts||0))/1000);
+    if(s < 60) return 'baru saja';
+    if(s < 3600) return Math.floor(s/60)+'m';
+    if(s < 86400) return Math.floor(s/3600)+'j';
+    return Math.floor(s/86400)+'h';
+  }
+
+  function isValidEmail(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(v||'')); }
+
+  function escapeHtml(s){
+    return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  }
+
+  // ==================== SANITIZE ====================
+  function sanitizeUsers(obj){
+    if(!obj) return [];
+    const vals = Array.isArray(obj) ? obj : Object.values(obj);
+    const out = [];
+    for(const item of vals){
+      if(item && typeof item === 'object' && typeof item.email === 'string' && item.email.includes('@')){
+        out.push({
+          email: item.email.toLowerCase(),
+          password: typeof item.password === 'string' ? item.password : '',
+          name: typeof item.name === 'string' ? item.name : item.email.split('@')[0],
+          username: typeof item.username === 'string' ? item.username : item.email.split('@')[0],
+          role: item.role === 'owner' ? 'owner' : 'member',
+          device: item.device || null,
+          avatar: item.avatar || null,
+          created: item.created || Date.now()
+        });
+      }
+    }
+    return out;
+  }
+
+  function sanitizeProducts(obj){
+    if(!obj) return [];
+    const vals = Array.isArray(obj) ? obj : Object.values(obj);
+    const out = [];
+    for(const p of vals){
+      if(p && typeof p === 'object' && p.id && p.label){
+        out.push({
+          id: String(p.id),
+          label: String(p.label),
+          price: Number(p.price) || 0,
+          stock: Number.isFinite(Number(p.stock)) ? Math.max(0, Math.floor(Number(p.stock))) : 1,
+          sold: Number.isFinite(Number(p.sold)) ? Math.max(0, Math.floor(Number(p.sold))) : 0,
+          seller: String(p.seller || p.sellerName || 'Admin'),
+          desc: String(p.desc || ''),
+          wa: String(p.wa || ''),
+          photos: Array.isArray(p.photos) ? p.photos.filter(Boolean).slice(0,3) : [],
+          owner: (p.owner || '').toLowerCase(),
+          created: p.created || Date.now()
+        });
+      }
+    }
+    return out;
+  }
+
+  function mergeUsers(a, b){
+    const map = new Map();
+    for(const u of [...a, ...b]){
+      if(!u || !u.email) continue;
+      const k = u.email.toLowerCase();
+      if(!map.has(k)){ map.set(k, {...u}); }
+      else {
+        const prev = map.get(k);
+        let pw = u.password;
+        if(!pw && prev.password) pw = prev.password;
+        if(!pw && !prev.password) pw = '';
+        const dev = u.device || prev.device || null;
+        const av = u.avatar || prev.avatar || null;
+        map.set(k, {
+          ...prev, ...u,
+          password: pw, device: dev, avatar: av,
+          role: (u.role === 'owner' || prev.role === 'owner') ? 'owner' : 'member'
+        });
+      }
+    }
+    return Array.from(map.values());
+  }
+
+  function mergeProducts(a, b){
+    const map = new Map();
+    for(const p of [...a, ...b]){
+      if(!p || !p.id) continue;
+      const prev = map.get(p.id);
+      if(!prev){ map.set(p.id, {...p}); }
+      else {
+        map.set(p.id, {
+          ...prev, ...p,
+          owner: (p.owner || prev.owner || '').toLowerCase(),
+          photos: (p.photos && p.photos.length ? p.photos : prev.photos) || []
+        });
+      }
+    }
+    return Array.from(map.values()).sort((x,y)=> (y.created||0)-(x.created||0));
+  }
+
+  // ==================== OWNERS SEED ====================
+  function seedLocalOwners(){
+    const lu = sanitizeUsers(localUsers());
+    let changed = false;
+    for(const email of OWNER_EMAILS){
+      const idx = lu.findIndex(u => u.email.toLowerCase() === email.toLowerCase());
+      if(idx < 0){
+        lu.push({
+          email: email.toLowerCase(),
+          password: OWNERS_SEED_DEFAULT_PASSWORD[email] || 'owner123',
+          name: email.split('@')[0],
+          username: email.split('@')[0],
+          role: 'owner',
+          device: null, avatar: null,
+          created: Date.now(), seeded: true
+        });
+        changed = true;
+      } else if(lu[idx].role !== 'owner'){
+        lu[idx].role = 'owner';
+        changed = true;
+      }
+    }
+    if(changed) localUsersSave(lu);
+    users = lu;
+  }
+
+  async function seedFirebaseOwners(){
+    for(const email of OWNER_EMAILS){
+      const key = emailKey(email);
+      const existing = await fbGet('users/' + key);
+      if(!existing){
+        await fbSet('users/' + key, {
+          email: email.toLowerCase(),
+          password: OWNERS_SEED_DEFAULT_PASSWORD[email] || 'owner123',
+          name: email.split('@')[0],
+          username: email.split('@')[0],
+          role: 'owner',
+          device: null, avatar: null,
+          created: Date.now(), seeded: true
+        });
+      } else if(existing.role !== 'owner'){
+        await fbPatch('users/' + key, { role: 'owner' });
+      }
+    }
+  }
+
+  // ==================== LOADERS ====================
+  async function loadUsersFromFB(){
+    const fbRaw = await fbGet('users');
+    const fbUsers = sanitizeUsers(fbRaw);
+    if(fbUsers.length){
+      users = mergeUsers(localUsers(), fbUsers);
+      localUsersSave(users);
+    }
+    return users;
+  }
+
+  async function loadProductsFromFB(){
+    const fbRaw = await fbGet('products');
+    const fbProds = sanitizeProducts(fbRaw);
+    if(fbProds.length){
+      products = mergeProducts(localProducts(), fbProds);
+      localProductsSave(products);
+    }
+    return products;
+  }
+
+  async function loadChatsFromFB(){
+    const fbRaw = await fbGet('chats');
+    if(fbRaw){
+      const vals = Array.isArray(fbRaw) ? fbRaw : Object.values(fbRaw);
+      const fbMsgs = vals.filter(m => m && typeof m === 'object' && typeof m.text === 'string');
+      if(fbMsgs.length){
+        const map = new Map();
+        for(const m of [...localChats(), ...fbMsgs]){
+          if(!m) continue;
+          const key = m.id || (m.from + '_' + m.time + '_' + m.text);
+          map.set(key, m);
+        }
+        chats = Array.from(map.values()).sort((a,b)=> (a.time||0)-(b.time||0));
+        if(chats.length > 200) chats = chats.slice(-200);
+        localChatsSave(chats);
+      }
+    }
+    return chats;
+  }
+
+  async function loadBannerFromFB(){
+    if(bannerDirty) return;
+    const fbUrl = await fbGet('config/bannerUrl');
+    if(typeof fbUrl === 'string' && fbUrl.trim()){
+      bannerUrl = fbUrl.trim();
+      DB.set(LS_BANNER, bannerUrl);
+      applyBanner();
+    } else if(fbUrl === '' && !bannerUrl){
+      applyBanner();
+    }
+  }
+
+  function applyBanner(){
+    const img = $('#bannerImg');
+    if(img){
+      if(bannerUrl && /^https?:\/\//.test(bannerUrl)){
+        img.onerror = function(){ this.style.display = 'none'; };
+        img.onload = function(){ this.style.display = 'block'; };
+        img.src = bannerUrl;
+        img.style.display = 'block';
+      } else {
+        img.style.display = 'none';
+        img.removeAttribute('src');
+      }
+    }
+    const preview = $('#bannerPreview');
+    if(preview){
+      if(bannerUrl){
+        preview.innerHTML = '<img src="'+escapeHtml(bannerUrl)+'" onerror="this.style.display=\'none\'">';
+      } else {
+        preview.innerHTML = '<span>Belum ada banner</span>';
+      }
+    }
+    const inp = $('#bannerUrlInput');
+    if(inp && document.activeElement !== inp){ inp.value = bannerUrl || ''; }
+  }
+
+  // ==================== WELCOME SLIDER LOGIC ====================
+  const welcome = {
+    el: $('#welcomeScreen'),
+    track: $('#welcomeTrack'),
+    prev: $('#wPrev'),
+    next: $('#wNext'),
+    skip: $('#welcomeSkip'),
+    dots: $$('#wDots .d'),
+    idx: 0,
+    total: 4,
+    finished: false
+  };
+
+  function welcomeGo(idx){
+    if(idx < 0) idx = 0;
+    if(idx >= welcome.total) idx = welcome.total - 1;
+    welcome.idx = idx;
+    welcome.track.style.transform = 'translateX(-' + (idx * 100) + '%)';
+    welcome.dots.forEach((d,i)=> d.classList.toggle('active', i === idx));
+    welcome.prev.classList.toggle('hidden', idx === 0);
+    if(idx === welcome.total - 1){
+      welcome.next.innerHTML = '➜';
+      welcome.next.setAttribute('aria-label','Masuk');
+    } else {
+      welcome.next.innerHTML = '›';
+      welcome.next.setAttribute('aria-label','Selanjutnya');
+    }
+  }
+
+  function finishWelcome(){
+    if(welcome.finished) return;
+    welcome.finished = true;
+    DB.set(LS_WELCOME_DONE, true);
+    welcome.el.classList.add('hide');
+    setTimeout(function(){
+      welcome.el.style.display = 'none';
+      // Cek auto login dulu
+      const autoLogged = tryAutoLogin();
+      if(!autoLogged){
+        $('#authScreen').classList.add('show');
+      }
+    }, 500);
+  }
+
+  welcome.prev.onclick = function(){ welcomeGo(welcome.idx - 1); };
+  welcome.next.onclick = function(){
+    if(welcome.idx >= welcome.total - 1){
+      finishWelcome();
+    } else {
+      welcomeGo(welcome.idx + 1);
+    }
+  };
+  welcome.skip.onclick = finishWelcome;
+  welcome.dots.forEach((d,i)=>{
+    d.onclick = function(){ welcomeGo(i); };
+  });
+
+  // Swipe support
+  (function(){
+    let sx = 0, ex = 0, dragging = false;
+    const t = welcome.track;
+    t.addEventListener('touchstart', function(e){
+      if(!e.touches || !e.touches[0]) return;
+      sx = e.touches[0].clientX; ex = sx; dragging = true;
+    }, {passive:true});
+    t.addEventListener('touchmove', function(e){
+      if(!dragging || !e.touches || !e.touches[0]) return;
+      ex = e.touches[0].clientX;
+    }, {passive:true});
+    t.addEventListener('touchend', function(){
+      if(!dragging) return;
+      dragging = false;
+      const dx = ex - sx;
+      if(Math.abs(dx) < 45) return;
+      if(dx < 0) welcomeGo(welcome.idx + 1);
+      else welcomeGo(welcome.idx - 1);
+    });
+  })();
+
+  // Keyboard support
+  document.addEventListener('keydown', function(e){
+    if(welcome.el.style.display === 'none') return;
+    if(e.key === 'ArrowLeft') welcomeGo(welcome.idx - 1);
+    if(e.key === 'ArrowRight'){
+      if(welcome.idx >= welcome.total - 1) finishWelcome();
+      else welcomeGo(welcome.idx + 1);
+    }
+    if(e.key === 'Escape') finishWelcome();
+  });
+
+  // ==================== AUTO LOGIN ====================
+  // Return true kalau berhasil auto-login, false kalau tidak ada session valid.
+  function tryAutoLogin(){
+    seedLocalOwners();
+    const sess = DB.get('fm_session', null);
+    if(!sess) return false;
+    const u = users.find(x => x.email.toLowerCase() === sess.toLowerCase());
+    if(!u) { DB.del('fm_session'); return false; }
+    if(u.device && u.device !== deviceId){ DB.del('fm_session'); return false; }
+    u.device = deviceId;
+    const lu = localUsers();
+    const i = lu.findIndex(x => x.email.toLowerCase() === sess.toLowerCase());
+    if(i >= 0) lu[i].device = deviceId;
+    localUsersSave(lu);
+    loginUser(u);
+    return true;
+  }
+
+  // ==================== INIT FLOW ====================
+  // SELALU tampilkan welcome dulu (baik yang sudah login maupun belum).
+  // Setelah welcome selesai:
+  //  - Kalau ada session valid → langsung auto-login ke Dashboard
+  //  - Kalau tidak → tampilkan authScreen
+  welcomeGo(0);
+
+  // ==================== AUTH UI ====================
+  function switchMode(m){
+    mode = m;
+    const title = $('#authTitle'), sub = $('#authSub');
+    const nameField = $('#nameField');
+    const authRow = $('#authRow');
+    const submitBtn = $('#submitBtn');
+    const foot = $('#authFoot');
+    if(m === 'login'){
+      title.textContent = 'Welcome Back.';
+      sub.textContent = 'Masuk ke FLASH MARKET. Akses aman, enkripsi end-to-end, zero friction.';
+      nameField.style.display = 'none';
+      authRow.style.display = 'flex';
+      submitBtn.textContent = 'Sign In →';
+      foot.innerHTML = 'Belum punya akun? <a id="switchAuth">Create Account</a>';
+    } else {
+      title.textContent = 'Create Account.';
+      sub.textContent = 'Daftar FLASH MARKET. Satu akun untuk satu device.';
+      nameField.style.display = 'block';
+      authRow.style.display = 'none';
+      submitBtn.textContent = 'Create Account →';
+      foot.innerHTML = 'Sudah punya akun? <a id="switchAuth">Sign In</a>';
+    }
+    $('#switchAuth').onclick = e => { e.preventDefault(); switchMode(m === 'login' ? 'register' : 'login'); };
+  }
+  switchMode('login');
+
+  $('#togglePw').onclick = function(){
+    const pw = $('#password');
+    const hidden = pw.type === 'password';
+    pw.type = hidden ? 'text' : 'password';
+    this.textContent = hidden ? 'HIDE' : 'SHOW';
+    pw.focus();
+  };
+
+  function showAuthError(msg){
+    const el = $('#authError');
+    el.textContent = msg;
+    el.classList.add('show');
+    $('#authOk').classList.remove('show');
+    clearTimeout(el._tm);
+    el._tm = setTimeout(()=> el.classList.remove('show'), 4500);
+  }
+
+  // ==================== AUTH SUBMIT ====================
+  $('#authForm').onsubmit = function(e){
+    e.preventDefault();
+    const email = $('#email').value.trim().toLowerCase();
+    const pass = $('#password').value;
+    const name = $('#name').value.trim();
+
+    if(!isValidEmail(email)){ showAuthError('Email tidak valid.'); return; }
+    if(pass.length < 6){ showAuthError('Password minimal 6 karakter.'); return; }
+
+    seedLocalOwners();
+    let lu = sanitizeUsers(localUsers());
+    users = lu;
+    const key = emailKey(email);
+
+    if(mode === 'register'){
+      if(!name){ showAuthError('Nama wajib diisi.'); return; }
+      if(users.find(u => u.email.toLowerCase() === email)){
+        showAuthError('Email sudah terdaftar. Silakan Sign In.');
+        return;
+      }
+      const newUser = {
+        email, password: pass, name,
+        username: email.split('@')[0],
+        role: OWNER_EMAILS.map(x=>x.toLowerCase()).includes(email) ? 'owner' : 'member',
+        device: deviceId, avatar: null, created: Date.now()
+      };
+      lu.push(newUser);
+      localUsersSave(lu); users = lu;
+      fbSet('users/' + key, newUser).catch(()=>{});
+      DB.set('fm_session', email);
+      loginUser(newUser);
+      toast('Akun berhasil dibuat!');
+      return;
+    }
+
+    let u = users.find(x => x.email.toLowerCase() === email);
+    if(!u){
+      fbGet('users/' + key).then(raw => {
+        if(raw && raw.email){
+          const uf = sanitizeUsers([raw])[0];
+          if(!uf){ showAuthError('Email belum terdaftar. Klik Create Account.'); return; }
+          const lu2 = sanitizeUsers(localUsers());
+          if(!lu2.find(x => x.email.toLowerCase() === email)) lu2.push(uf);
+          localUsersSave(lu2); users = lu2;
+          checkAndLogin(uf, pass, email, lu2);
+        } else {
+          showAuthError('Email belum terdaftar. Klik Create Account.');
+        }
+      });
+      return;
+    }
+    checkAndLogin(u, pass, email, lu);
+  };
+
+  function checkAndLogin(u, pass, email, lu){
+    if(u.password !== pass){ showAuthError('Password salah.'); return; }
+    if(u.device && u.device !== deviceId){
+      showAuthError('Akun ini sudah login di device lain. Logout dulu dari device tersebut.');
+      return;
+    }
+    u.device = deviceId;
+    const idx = lu.findIndex(x => x.email.toLowerCase() === email);
+    if(idx >= 0) lu[idx].device = deviceId; else lu.push(u);
+    localUsersSave(lu); users = lu;
+    fbPatch('users/' + emailKey(email), { device: deviceId }).catch(()=>{});
+    DB.set('fm_session', email);
+    loginUser(u);
+  }
+
+  // ==================== GOOGLE FLOW ====================
+  let googleTempEmail = null;
+
+  function openGoogleModal(){
+    googleTempEmail = null;
+    $('#googleEmail').value = '';
+    $('#googlePassword').value = '';
+    $('#googlePasswordField').style.display = 'none';
+    $('#googleErr').classList.remove('show');
+    $('#googleModal').classList.add('show');
+    setTimeout(()=> $('#googleEmail').focus(), 150);
+  }
+  $('#googleBtn').onclick = openGoogleModal;
+  $('#githubBtn').onclick = openGoogleModal;
+  $('#googleCancel').onclick = ()=> $('#googleModal').classList.remove('show');
+
+  $('#googleContinue').onclick = function(){
+    const email = $('#googleEmail').value.trim().toLowerCase();
+    const pass = $('#googlePassword').value;
+    const errEl = $('#googleErr');
+
+    if(!isValidEmail(email)){ errEl.textContent = 'Email tidak valid.'; errEl.classList.add('show'); return; }
+
+    if(googleTempEmail !== email){
+      seedLocalOwners();
+      users = sanitizeUsers(localUsers());
+      const existing = users.find(u => u.email.toLowerCase() === email);
+      if(existing){
+        googleTempEmail = email;
+        $('#googlePasswordField').style.display = 'block';
+        $('#googleErr').textContent = 'Akun sudah terdaftar. Masukkan password akun FLASH MARKET kamu.';
+        $('#googleErr').classList.add('show');
+        setTimeout(()=> $('#googlePassword').focus(), 100);
+        return;
+      } else {
+        $('#googleModal').classList.remove('show');
+        $('#googleRegModal').classList.add('show');
+        $('#googleRegUsername').value = email.split('@')[0];
+        $('#googleRegPassword').value = '';
+        $('#googleRegErr').classList.remove('show');
+        $('#googleRegModal').dataset.email = email;
+        return;
+      }
+    }
+
+    if(!pass || pass.length < 6){
+      errEl.textContent = 'Password wajib diisi (minimal 6 karakter).';
+      errEl.classList.add('show');
+      return;
+    }
+
+    const existing = users.find(u => u.email.toLowerCase() === email);
+    if(!existing){
+      errEl.textContent = 'Akun tidak ditemukan. Coba lagi.';
+      errEl.classList.add('show');
+      return;
+    }
+    if(existing.password !== pass){
+      errEl.textContent = 'Password salah. Login Google gagal.';
+      errEl.classList.add('show');
+      return;
+    }
+    if(existing.device && existing.device !== deviceId){
+      errEl.textContent = 'Akun ini sudah login di device lain. Logout dulu dari device tersebut.';
+      errEl.classList.add('show');
+      return;
+    }
+
+    existing.device = deviceId;
+    const lu = sanitizeUsers(localUsers());
+    const i = lu.findIndex(u => u.email.toLowerCase() === email);
+    if(i >= 0) lu[i].device = deviceId; else lu.push(existing);
+    localUsersSave(lu); users = lu;
+    fbPatch('users/' + emailKey(email), { device: deviceId }).catch(()=>{});
+    DB.set('fm_session', email);
+    $('#googleModal').classList.remove('show');
+    googleTempEmail = null;
+    loginUser(existing);
+    toast('Login Google berhasil');
+  };
+
+  $('#googleEmail').addEventListener('input', function(){
+    googleTempEmail = null;
+    $('#googlePasswordField').style.display = 'none';
+    $('#googlePassword').value = '';
+  });
+
+  $('#googleRegCancel').onclick = ()=> $('#googleRegModal').classList.remove('show');
+
+  $('#googleRegSubmit').onclick = function(){
+    const email = $('#googleRegModal').dataset.email;
+    const username = $('#googleRegUsername').value.trim();
+    const password = $('#googleRegPassword').value;
+    const errEl = $('#googleRegErr');
+    if(!username || username.length < 3){ errEl.textContent = 'Username minimal 3 karakter.'; errEl.classList.add('show'); return; }
+    if(password.length < 6){ errEl.textContent = 'Password minimal 6 karakter.'; errEl.classList.add('show'); return; }
+
+    seedLocalOwners();
+    const lu = sanitizeUsers(localUsers());
+    const newUser = {
+      email, password, name: username, username,
+      role: OWNER_EMAILS.map(x=>x.toLowerCase()).includes(email) ? 'owner' : 'member',
+      device: deviceId, avatar: null, created: Date.now(), provider: 'google'
+    };
+    lu.push(newUser);
+    localUsersSave(lu); users = lu;
+    fbSet('users/' + emailKey(email), newUser).catch(()=>{});
+    DB.set('fm_session', email);
+    $('#googleRegModal').classList.remove('show');
+    loginUser(newUser);
+    toast('Akun Google berhasil dibuat!');
+  };
+
+  // ==================== LOGIN ====================
+  function loginUser(u){
+    currentUser = u;
+    DB.set('fm_session', u.email);
+    $('#welcomeScreen').style.display = 'none';
+    $('#authScreen').style.display = 'none';
+    $('#authScreen').classList.remove('show');
+    $('#appShell').classList.add('show');
+
+    products = sanitizeProducts(localProducts());
+    chats = localChats();
+    bannerUrl = DB.get(LS_BANNER, '') || '';
+
+    applyBanner();
+    renderUI();
+    renderProducts();
+    renderOwnerProducts();
+    renderChat();
+    renderProfile();
+    renderSavedNumbers();
+
+    loadProductsFromFB().then(()=>{ renderProducts(); renderOwnerProducts(); if(currentDetailId) renderDetail(currentDetailId); }).catch(()=>{});
+    loadChatsFromFB().then(()=>{ renderChat(); }).catch(()=>{});
+    loadUsersFromFB().then(()=>{ renderChat(); }).catch(()=>{});
+    loadBannerFromFB().catch(()=>{});
+
+    toast('Selamat datang, ' + u.name);
+  }
+
+  // ==================== RENDER UI ====================
+  function renderUI(){
+    if(!currentUser) return;
+    $('#topName').textContent = currentUser.name || currentUser.username;
+    $('#topRole').textContent = (currentUser.role || 'member').toUpperCase();
+    $('#topRole').className = 'role ' + (currentUser.role || 'member');
+    const av = $('#topAvatar');
+    if(currentUser.avatar){ av.innerHTML = '<img src="'+currentUser.avatar+'">'; }
+    else { av.textContent = (currentUser.name || 'U').charAt(0).toUpperCase(); }
+    if(currentUser.role === 'owner') $('#navProduct').style.display = 'flex';
+    else $('#navProduct').style.display = 'none';
+  }
+
+  // ==================== NAVIGATION ====================
+  function showView(view){
+    $$('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.view === view));
+    $$('.view').forEach(v => v.classList.remove('active'));
+    const target = $('#view-' + view);
+    if(target) target.classList.add('active');
+    if(view === 'chat'){
+      renderChat();
+      loadChatsFromFB().then(()=> renderChat()).catch(()=>{});
+    }
+    if(view === 'profile') renderProfile();
+    if(view === 'dashboard'){
+      renderProducts();
+      applyBanner();
+      loadProductsFromFB().then(()=> renderProducts()).catch(()=>{});
+    }
+    if(view === 'product'){
+      renderOwnerProducts();
+      renderSavedNumbers();
+      applyBanner();
+      loadProductsFromFB().then(()=> renderOwnerProducts()).catch(()=>{});
+    }
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+
+  $$('.nav-btn').forEach(btn => {
+    btn.onclick = function(){ showView(this.dataset.view); };
+  });
+
+  $('#detailBackBtn').onclick = function(){
+    if(currentUser && currentUser.role === 'owner' && $('#view-product').dataset.fromDetail === '1'){
+      showView('product');
+    } else {
+      showView('dashboard');
+    }
+  };
+
+  // ==================== OWNERSHIP CHECK ====================
+  function isProductOwner(p){
+    if(!p || !currentUser) return false;
+    return String(p.owner || '').toLowerCase() === String(currentUser.email || '').toLowerCase();
+  }
+
+  // ==================== WA MESSAGE ====================
+  function buildWaLink(p){
+    const stock = Number.isFinite(Number(p.stock)) ? Number(p.stock) : 0;
+    const lines = [
+      'Halo ' + (p.seller || 'Penjual') + ', saya mau order:',
+      '',
+      '🛒 Produk: ' + p.label,
+      '💰 Harga: ' + fmtPrice(p.price),
+      '📦 Stock: ' + stock,
+      '👤 Pembeli: ' + (currentUser ? (currentUser.name || currentUser.username) : '-'),
+      '📧 Email: ' + (currentUser ? currentUser.email : '-'),
+      '',
+      '📝 Deskripsi:',
+      (p.desc || '-').slice(0, 400),
+      '',
+      'Saya mau beli, mohon info selanjutnya. Terima kasih!'
+    ];
+    const waText = encodeURIComponent(lines.join('\n'));
+    const waNum = String(p.wa || '').replace(/\D/g,'') || '6281234567890';
+    return 'https://wa.me/' + waNum + '?text=' + waText;
+  }
+
+  // ==================== PRODUCT CARD RENDER ====================
+  function buildProductCard(p, opts){
+    opts = opts || {};
+    const isOwnerCard = !!opts.ownerCard;
+    const canEdit = isOwnerCard && isProductOwner(p);
+    const photos = (p.photos || []).filter(Boolean).slice(0,3);
+    const main = photos[0] || '';
+    const dots = photos.map((_,i)=> '<span class="'+(i===0?'active':'')+'"></span>').join('');
+    const stock = Number.isFinite(Number(p.stock)) ? Number(p.stock) : 0;
+    const sold = Number(p.sold) || 0;
+    const outOfStock = stock <= 0;
+    const waLink = buildWaLink(p);
+
+    const ownerControls = canEdit ? `
+      <div class="owner-card-actions">
+        <div class="stock-editor" onclick="event.stopPropagation();">
+          <button type="button" class="stock-minus" data-id="${escapeHtml(p.id)}">−</button>
+          <input type="number" class="stock-input" data-id="${escapeHtml(p.id)}" value="${stock}" min="0">
+          <button type="button" class="stock-plus" data-id="${escapeHtml(p.id)}">＋</button>
+        </div>
+        <button type="button" class="btn ok owner-edit" data-id="${escapeHtml(p.id)}">✎ Edit</button>
+        <button type="button" class="btn danger owner-del" data-id="${escapeHtml(p.id)}">🗑</button>
+      </div>
+    ` : '';
+
+    return `
+      <div class="product-card ${opts.ownerCard?'owner-card':''}" data-id="${escapeHtml(p.id)}">
+        <div class="product-gallery">
+          ${main ? `<img src="${escapeHtml(main)}" alt="${escapeHtml(p.label)}" onerror="this.style.display='none'" draggable="false">` : ''}
+          <span class="stock-pill ${outOfStock?'out':''}">${outOfStock ? 'HABIS' : 'STOCK '+stock}</span>
+          ${sold > 0 ? `<span class="sold-pill">TERJUAL ${sold}</span>` : ''}
+          ${photos.length>1 ? `
+            <div class="gallery-nav">
+              <button type="button" class="prev" data-id="${escapeHtml(p.id)}">‹</button>
+              <button type="button" class="next" data-id="${escapeHtml(p.id)}">›</button>
+            </div>
+            <div class="gallery-dots">${dots}</div>
+          ` : ''}
+        </div>
+        <div class="product-body">
+          <div class="product-toprow">
+            <span class="product-label">${escapeHtml(p.label)}</span>
+          </div>
+          <div class="product-name">${escapeHtml(p.label)}</div>
+          <div class="product-seller">👤 <b>${escapeHtml(p.seller || 'Admin')}</b> · ${outOfStock ? 'Habis' : 'Stock '+stock}</div>
+          <div class="product-desc">${escapeHtml((p.desc||'').slice(0,120))}${(p.desc||'').length>120?'…':''}</div>
+          <div class="product-price">${fmtPrice(p.price)}</div>
+          ${canEdit ? ownerControls : (outOfStock
+            ? `<button type="button" class="wa-btn disabled" disabled>Stock Habis</button>`
+            : `<a class="wa-btn" href="${waLink}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();">
+                 <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.1-.2.3-.8 1-.9 1.2-.2.2-.4.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.4.5-.6.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.4.7.3 1.3.5 1.7.6.7.2 1.3.2 1.8.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.4Z"/><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/></svg>
+                 Beli via WhatsApp
+               </a>`)
+          }
+        </div>
+      </div>
+    `;
+  }
+
+  // ==================== DASHBOARD PRODUCTS ====================
+  function renderProducts(){
+    const grid = $('#productGrid');
+    const empty = $('#emptyProducts');
+    const visible = products.filter(p => (Number(p.stock) || 0) > 0);
+    if(!visible.length){
+      grid.innerHTML = '';
+      empty.style.display = 'block';
+      return;
+    }
+    empty.style.display = 'none';
+    grid.innerHTML = visible.map(p => buildProductCard(p)).join('');
+    bindProductCardEvents(grid);
+  }
+
+  function bindProductCardEvents(container){
+    container.querySelectorAll('.product-card').forEach(card => {
+      card.onclick = function(e){
+        if(e.target.closest('.gallery-nav button')) return;
+        if(e.target.closest('.wa-btn')) return;
+        if(e.target.closest('.owner-card-actions')) return;
+        const id = card.dataset.id;
+        if(id) openDetail(id);
+      };
+    });
+    container.querySelectorAll('.prev').forEach(b => b.onclick = e => {
+      e.stopPropagation();
+      rotateGalleryInContainer(container, b.dataset.id, -1);
+    });
+    container.querySelectorAll('.next').forEach(b => b.onclick = e => {
+      e.stopPropagation();
+      rotateGalleryInContainer(container, b.dataset.id, 1);
+    });
+    container.querySelectorAll('.owner-del').forEach(b => b.onclick = e => {
+      e.stopPropagation(); deleteProduct(b.dataset.id);
+    });
+    container.querySelectorAll('.owner-edit').forEach(b => b.onclick = e => {
+      e.stopPropagation(); openEditModal(b.dataset.id);
+    });
+    container.querySelectorAll('.stock-minus').forEach(b => b.onclick = e => {
+      e.stopPropagation();
+      const id = b.dataset.id; const p = products.find(x => x.id === id);
+      if(p) setStock(id, (Number(p.stock)||0) - 1);
+    });
+    container.querySelectorAll('.stock-plus').forEach(b => b.onclick = e => {
+      e.stopPropagation();
+      const id = b.dataset.id; const p = products.find(x => x.id === id);
+      if(p) setStock(id, (Number(p.stock)||0) + 1);
+    });
+    container.querySelectorAll('.stock-input').forEach(inp => {
+      inp.onclick = e => e.stopPropagation();
+      inp.onchange = e => setStock(inp.dataset.id, parseInt(inp.value) || 0);
+    });
+  }
+
+  function rotateGalleryInContainer(container, id, dir){
+    const p = products.find(x => x.id === id);
+    if(!p || !p.photos || p.photos.length < 2) return;
+    p._idx = ((p._idx ?? 0) + dir + p.photos.length) % p.photos.length;
+    const card = container.querySelector('.product-card[data-id="'+id+'"]');
+    if(!card) return;
+    const img = card.querySelector('.product-gallery img');
+    if(img) img.src = p.photos[p._idx];
+    card.querySelectorAll('.gallery-dots span').forEach((d,i)=> d.classList.toggle('active', i === p._idx));
+  }
+
+  // ==================== OWNER PRODUCTS LIST ====================
+  function renderOwnerProducts(){
+    if(!currentUser || currentUser.role !== 'owner') return;
+    const grid = $('#ownerProductGrid');
+    const empty = $('#ownerEmpty');
+    if(!grid) return;
+    const mine = products.filter(p => isProductOwner(p));
+    if(!mine.length){
+      grid.innerHTML = '';
+      if(empty) empty.style.display = 'block';
+      return;
+    }
+    if(empty) empty.style.display = 'none';
+    grid.innerHTML = mine.map(p => buildProductCard(p, { ownerCard: true })).join('');
+    bindProductCardEvents(grid);
+  }
+
+  // ==================== DETAIL PRODUCT ====================
+  function openDetail(id){
+    const p = products.find(x => x.id === id);
+    if(!p){ toast('Produk tidak ditemukan'); return; }
+    currentDetailId = id; detailGalleryIdx = 0;
+    $('#view-product').dataset.fromDetail = (currentUser && currentUser.role === 'owner') ? '1' : '0';
+    renderDetail(id);
+    $$('.view').forEach(v => v.classList.remove('active'));
+    $('#view-detail').classList.add('active');
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+
+  function renderDetail(id){
+    const p = products.find(x => x.id === id);
+    const box = $('#detailContent');
+    if(!p){ box.innerHTML = '<div class="empty-state"><h3>Produk tidak ditemukan</h3></div>'; return; }
+
+    const photos = (p.photos || []).filter(Boolean).slice(0,3);
+    if(detailGalleryIdx >= photos.length) detailGalleryIdx = 0;
+    const stock = Number.isFinite(Number(p.stock)) ? Number(p.stock) : 0;
+    const sold = Number(p.sold) || 0;
+    const outOfStock = stock <= 0;
+    const canEdit = isProductOwner(p);
+    const waLink = buildWaLink(p);
+    const dots = photos.map((_,i)=> '<span class="'+(i===detailGalleryIdx?'active':'')+'"></span>').join('');
+
+    box.innerHTML = `
+      <div class="detail-gallery">
+        ${photos[detailGalleryIdx]
+          ? `<img src="${escapeHtml(photos[detailGalleryIdx])}" alt="${escapeHtml(p.label)}" onerror="this.style.display='none'" draggable="false">`
+          : `<div style="display:flex;align-items:center;justify-content:center;height:100%;color:var(--txt-mute)">No Image</div>`}
+        ${photos.length > 1 ? `
+          <div class="gallery-nav">
+            <button type="button" class="prev" id="detPrev">‹</button>
+            <button type="button" class="next" id="detNext">›</button>
+          </div>
+          <div class="gallery-dots" id="detDots">${dots}</div>
+        ` : ''}
+      </div>
+
+      <div class="detail-header">
+        <span class="detail-label">${escapeHtml(p.label)}</span>
+        <div class="detail-title">${escapeHtml(p.label)}</div>
+        <div class="detail-price">${fmtPrice(p.price)}</div>
+      </div>
+
+      <div class="detail-grid">
+        <div class="detail-stat">
+          <div class="k">Penjual</div>
+          <div class="v">👤 ${escapeHtml(p.seller || 'Admin')}</div>
+        </div>
+        <div class="detail-stat">
+          <div class="k">Stock Tersedia</div>
+          <div class="v stock ${outOfStock?'out':''}">${outOfStock ? 'HABIS' : stock + ' akun'}</div>
+        </div>
+        <div class="detail-stat">
+          <div class="k">Terjual</div>
+          <div class="v">${sold} akun</div>
+        </div>
+        <div class="detail-stat">
+          <div class="k">Status</div>
+          <div class="v">${outOfStock ? '❌ Habis' : '✅ Tersedia'}</div>
+        </div>
+      </div>
+
+      <div class="detail-desc-box">
+        <h4>Deskripsi Produk</h4>
+        <p>${escapeHtml(p.desc || '-')}</p>
+      </div>
+
+      <div class="detail-actions">
+        ${outOfStock
+          ? `<button type="button" class="wa-btn disabled" disabled>Stock Habis</button>`
+          : `<a class="wa-btn" href="${waLink}" target="_blank" rel="noopener noreferrer">
+               <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.1-.2.3-.8 1-.9 1.2-.2.2-.4.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.4.5-.6.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.4.7.3 1.3.5 1.7.6.7.2 1.3.2 1.8.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.4Z"/><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/></svg>
+               Hubungi Penjual via WhatsApp
+             </a>`}
+        ${canEdit ? `
+          <button type="button" class="btn ok" id="detailEditBtn">✎ Edit Produk</button>
+          <button type="button" class="btn danger" id="detailDeleteBtn">🗑 Hapus Produk</button>
+        ` : ''}
+      </div>
+    `;
+
+    const prev = $('#detPrev'), next = $('#detNext');
+    if(prev) prev.onclick = ()=>{ detailGalleryIdx = (detailGalleryIdx - 1 + photos.length) % photos.length; renderDetail(id); };
+    if(next) next.onclick = ()=>{ detailGalleryIdx = (detailGalleryIdx + 1) % photos.length; renderDetail(id); };
+
+    const delBtn = $('#detailDeleteBtn');
+    if(delBtn) delBtn.onclick = function(){ deleteProduct(id); };
+    const editBtn = $('#detailEditBtn');
+    if(editBtn) editBtn.onclick = function(){ openEditModal(id); };
+  }
+
+  // ==================== DELETE PRODUCT ====================
+  function deleteProduct(id){
+    const idx = products.findIndex(x => x.id === id);
+    if(idx < 0){ toast('Produk tidak ditemukan'); return; }
+    const p = products[idx];
+    if(!isProductOwner(p)){ toast('Tidak bisa hapus produk milik akun lain'); return; }
+    products.splice(idx, 1);
+    localProductsSave(products);
+    fbDelete('products/' + id).catch(()=>{});
+    renderProducts(); renderOwnerProducts();
+    currentDetailId = null;
+    toast('Produk dihapus');
+    if(currentUser && currentUser.role === 'owner') showView('product');
+    else showView('dashboard');
+  }
+
+  // ==================== SET STOCK ====================
+  function setStock(id, newStock){
+    newStock = Math.max(0, parseInt(newStock) || 0);
+    const p = products.find(x => x.id === id);
+    if(!p) return;
+    if(!isProductOwner(p)){ toast('Tidak bisa ubah stock produk milik akun lain'); return; }
+    const prevStock = Number(p.stock) || 0;
+    if(prevStock === newStock){
+      renderProducts(); renderOwnerProducts();
+      if(currentDetailId === id) renderDetail(id);
+      return;
+    }
+    p.stock = newStock;
+    if(newStock < prevStock){
+      p.sold = (Number(p.sold) || 0) + (prevStock - newStock);
+    }
+    localProductsSave(products);
+    fbPatch('products/' + id, { stock: p.stock, sold: p.sold }).catch(()=>{});
+    renderProducts(); renderOwnerProducts();
+    if(currentDetailId === id) renderDetail(id);
+    if(newStock <= 0) toast('Stock 0 → produk hilang dari Dashboard');
+    else toast('Stock diperbarui: ' + newStock);
+  }
+
+  // ==================== EDIT PRODUCT MODAL ====================
+  function openEditModal(id){
+    const p = products.find(x => x.id === id);
+    if(!p){ toast('Produk tidak ditemukan'); return; }
+    if(!isProductOwner(p)){ toast('Tidak bisa edit produk milik akun lain'); return; }
+    editProductId = id;
+    editPhotos = (p.photos || []).filter(Boolean).slice(0,3);
+    editPhotoMode = 'file';
+    editActiveSlot = 0;
+
+    $('#editLabel').value = p.label || '';
+    $('#editPrice').value = p.price || 0;
+    $('#editStock').value = p.stock || 0;
+    $('#editSeller').value = p.seller || '';
+    $('#editDesc').value = p.desc || '';
+    $('#editWA').value = p.wa || '';
+    $('#editUrlInput').value = '';
+    $('#editUrlRow').classList.remove('show');
+    $$('#editModal .photo-mode').forEach((b,i)=> b.classList.toggle('active', i===0));
+    renderEditPhotoSlots();
+    $('#editModal').classList.add('show');
+  }
+
+  function renderEditPhotoSlots(){
+    const slots = $$('#editPhotoSlots .photo-slot');
+    slots.forEach((slot, i) => {
+      const url = editPhotos[i];
+      if(url){
+        slot.innerHTML = '<img src="'+escapeHtml(url)+'" onerror="this.style.display=\'none\'"><button type="button" class="rm" data-ei="'+i+'">✕</button>';
+      } else {
+        slot.innerHTML = '<span class="ic">＋</span><span>Foto '+(i+1)+'</span>';
+      }
+    });
+    $$('#editPhotoSlots .rm').forEach(b => b.onclick = e => {
+      e.stopPropagation();
+      editPhotos.splice(parseInt(b.dataset.ei), 1);
+      renderEditPhotoSlots();
+    });
+    $$('#editPhotoSlots .photo-slot').forEach((slot, i) => {
+      slot.onclick = function(e){
+        if(e.target.classList.contains('rm')) return;
+        if(editPhotos[i]) return;
+        if(editPhotoMode === 'file'){ editActiveSlot = i; $('#editPhotoFile').click(); }
+        else { toast('Gunakan input URL di atas'); }
+      };
+    });
+  }
+
+  $$('#editModal .photo-mode').forEach(b => b.onclick = function(){
+    editPhotoMode = this.dataset.emode;
+    $$('#editModal .photo-mode').forEach(x => x.classList.remove('active'));
+    this.classList.add('active');
+    $('#editUrlRow').classList.toggle('show', editPhotoMode === 'url');
+  });
+
+  $('#editAddUrlBtn').onclick = function(){
+    const url = $('#editUrlInput').value.trim();
+    if(!url || !/^https?:\/\//.test(url)){ toast('URL tidak valid'); return; }
+    if(editPhotos.length >= 3){ toast('Maksimal 3 foto'); return; }
+    editPhotos.push(url);
+    $('#editUrlInput').value = '';
+    renderEditPhotoSlots();
+  };
+
+  $('#editPhotoFile').onchange = function(e){
+    const f = e.target.files && e.target.files[0];
+    if(!f) return;
+    if(editPhotos.length >= 3){ toast('Maksimal 3 foto'); e.target.value=''; return; }
+    const reader = new FileReader();
+    reader.onload = function(ev){
+      resizeImageDataUrl(ev.target.result, 600, function(resized){
+        editPhotos.push(resized);
+        renderEditPhotoSlots();
+      });
+    };
+    reader.readAsDataURL(f);
+    e.target.value = '';
+  };
+
+  $('#editCancel').onclick = ()=> $('#editModal').classList.remove('show');
+
+  $('#editSave').onclick = function(){
+    if(!editProductId){ return; }
+    const p = products.find(x => x.id === editProductId);
+    if(!p){ toast('Produk tidak ditemukan'); return; }
+    if(!isProductOwner(p)){ toast('Tidak bisa edit produk milik akun lain'); $('#editModal').classList.remove('show'); return; }
+
+    const label = $('#editLabel').value.trim();
+    const price = parseInt($('#editPrice').value) || 0;
+    const stock = parseInt($('#editStock').value);
+    const seller = $('#editSeller').value.trim() || 'Admin';
+    const desc = $('#editDesc').value.trim();
+    const wa = $('#editWA').value.trim().replace(/\D/g,'');
+
+    if(editPhotos.length < 3){ toast('Minimal 3 foto'); return; }
+    if(!label){ toast('Label wajib diisi'); return; }
+    if(price <= 0){ toast('Harga tidak valid'); return; }
+    if(!Number.isFinite(stock) || stock < 0){ toast('Stock tidak valid'); return; }
+    if(!desc){ toast('Deskripsi wajib diisi'); return; }
+    if(!wa || wa.length < 9){ toast('Nomor WA tidak valid'); return; }
+
+    const prevStock = Number(p.stock) || 0;
+    p.label = label; p.price = price;
+    p.stock = Math.max(0, Math.floor(stock));
+    p.seller = seller; p.desc = desc; p.wa = wa;
+    p.photos = editPhotos.slice(0,3);
+    if(p.stock < prevStock){
+      p.sold = (Number(p.sold) || 0) + (prevStock - p.stock);
+    }
+
+    localProductsSave(products);
+    fbSet('products/' + p.id, p).catch(()=>{});
+    $('#editModal').classList.remove('show');
+    editProductId = null;
+    renderProducts(); renderOwnerProducts();
+    if(currentDetailId === p.id) renderDetail(p.id);
+    toast('Perubahan disimpan');
+  };
+
+  // ==================== CHAT ====================
+  function renderChat(){
+    const list = $('#chatUsers');
+    const onlineUsers = users.filter(u => u.device);
+    list.innerHTML = '<h4>User Online</h4>' + (onlineUsers.length ? onlineUsers.map(u => {
+      const av = u.avatar ? '<img src="'+u.avatar+'">' : (u.name||'U').charAt(0).toUpperCase();
+      return `<div class="chat-user ${u.email===currentUser.email?'active':''}">
+        <div class="avatar">${av}</div>
+        <div>
+          <div class="uname">${escapeHtml(u.name||u.username)}</div>
+          <div class="urole">${u.role === 'owner' ? 'Owner' : 'Member'}</div>
+        </div>
+      </div>`;
+    }).join('') : '<div style="padding:10px;font-size:12px;color:var(--txt-dim)">Belum ada user online</div>');
+    const msgs = $('#chatMessages');
+    msgs.innerHTML = chats.map(m => {
+      const me = m.from === currentUser.email;
+      return `<div class="msg ${me?'me':'them'}">
+        ${escapeHtml(m.text)}
+        <span class="meta">${escapeHtml(m.name||'User')} · ${timeAgo(m.time)}</span>
+      </div>`;
+    }).join('');
+    msgs.scrollTop = msgs.scrollHeight;
+  }
+
+  $('#chatForm').onsubmit = function(e){
+    e.preventDefault();
+    const input = $('#chatInput');
+    const text = input.value.trim();
+    if(!text) return;
+    if(!currentUser){ toast('Login dulu'); return; }
+    const msg = {
+      id: 'M' + Date.now().toString(36) + Math.random().toString(36).slice(2,6),
+      from: currentUser.email,
+      name: currentUser.name || currentUser.username,
+      text, time: Date.now()
+    };
+    input.value = '';
+    chats.push(msg);
+    if(chats.length > 200) chats = chats.slice(-200);
+    localChatsSave(chats);
+    renderChat();
+    fbPush('chats', msg).catch(()=>{});
+  };
+
+  // ==================== PROFILE ====================
+  function renderProfile(){
+    if(!currentUser) return;
+    $('#profileName').textContent = currentUser.name || '-';
+    $('#profileEmail').textContent = currentUser.email;
+    $('#profileRoleBadge').textContent = (currentUser.role || 'member').toUpperCase();
+    $('#profileRoleBadge').className = 'role-badge ' + (currentUser.role || 'member');
+    $('#infoUsername').textContent = currentUser.username || '-';
+    $('#infoEmail').textContent = currentUser.email;
+    $('#infoRole').textContent = (currentUser.role || 'member').toUpperCase();
+    $('#infoDevice').textContent = currentUser.device || deviceId;
+
+    const av = $('#profileAvatar');
+    if(currentUser.avatar){
+      av.innerHTML = '<img src="'+currentUser.avatar+'"><label class="edit-badge" for="avatarInput">✎</label><input type="file" id="avatarInput" accept="image/*" style="display:none">';
+    } else {
+      av.innerHTML = '<span id="profileInitial">'+(currentUser.name||'U').charAt(0).toUpperCase()+'</span><label class="edit-badge" for="avatarInput">✎</label><input type="file" id="avatarInput" accept="image/*" style="display:none">';
+    }
+    $('#editName').value = currentUser.name || '';
+  }
+
+  function resizeImageDataUrl(dataUrl, maxSize, cb){
+    const img = new Image();
+    img.onload = function(){
+      let w = img.width, h = img.height;
+      if(w > maxSize || h > maxSize){
+        if(w > h){ h = Math.round(h * maxSize / w); w = maxSize; }
+        else { w = Math.round(w * maxSize / h); h = maxSize; }
+      }
+      const canvas = document.createElement('canvas');
+      canvas.width = w; canvas.height = h;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(img, 0, 0, w, h);
+      try{ cb(canvas.toDataURL('image/jpeg', 0.82)); }catch(e){ cb(dataUrl); }
+    };
+    img.onerror = ()=> cb(dataUrl);
+    img.src = dataUrl;
+  }
+
+  function handleAvatar(e){
+    const f = e.target.files && e.target.files[0];
+    if(!f) return;
+    if(f.size > 2 * 1024 * 1024){ toast('Foto maksimal 2MB'); e.target.value=''; return; }
+    const reader = new FileReader();
+    reader.onload = function(ev){
+      resizeImageDataUrl(ev.target.result, 256, function(resized){
+        if(!currentUser) return;
+        currentUser.avatar = resized;
+        const lu = sanitizeUsers(localUsers());
+        const i = lu.findIndex(u => u.email.toLowerCase() === currentUser.email.toLowerCase());
+        if(i >= 0) lu[i].avatar = resized; else lu.push(currentUser);
+        localUsersSave(lu); users = lu;
+        renderProfile(); renderUI();
+        toast('Foto profil diganti');
+        fbPatch('users/' + emailKey(currentUser.email), { avatar: resized }).catch(()=>{});
+      });
+    };
+    reader.readAsDataURL(f);
+    e.target.value = '';
+  }
+  document.addEventListener('change', function(e){
+    if(e.target && e.target.id === 'avatarInput') handleAvatar(e);
+  });
+
+  $('#profileForm').onsubmit = function(e){
+    e.preventDefault();
+    const n = $('#editName').value.trim();
+    if(!n){ toast('Nama tidak boleh kosong'); return; }
+    currentUser.name = n;
+    const lu = sanitizeUsers(localUsers());
+    const i = lu.findIndex(u => u.email.toLowerCase() === currentUser.email.toLowerCase());
+    if(i >= 0) lu[i].name = n; else lu.push(currentUser);
+    localUsersSave(lu); users = lu;
+    renderProfile(); renderUI();
+    toast('Nama disimpan');
+    fbPatch('users/' + emailKey(currentUser.email), { name: n }).catch(()=>{});
+  };
+
+  $('#passwordForm').onsubmit = function(e){
+    e.preventDefault();
+    if(!currentUser){ toast('Belum login'); return; }
+    const oldP = $('#oldPw').value;
+    const newP = $('#newPw').value;
+
+    const luFresh = sanitizeUsers(localUsers());
+    const iFresh = luFresh.findIndex(u => u.email.toLowerCase() === currentUser.email.toLowerCase());
+    const freshUser = iFresh >= 0 ? luFresh[iFresh] : currentUser;
+
+    if(oldP !== freshUser.password){ toast('Password lama salah'); return; }
+    if(newP.length < 6){ toast('Password baru minimal 6 karakter'); return; }
+    if(newP === oldP){ toast('Password baru sama dengan lama'); return; }
+
+    freshUser.password = newP;
+    currentUser.password = newP;
+    if(iFresh >= 0) luFresh[iFresh].password = newP; else luFresh.push(freshUser);
+    localUsersSave(luFresh); users = luFresh;
+
+    fbPatch('users/' + emailKey(currentUser.email), { password: newP, seeded: false }).catch(()=>{});
+    $('#oldPw').value = ''; $('#newPw').value = '';
+    toast('Password diganti ✓');
+  };
+
+  $('#logoutBtn').onclick = function(){
+    confirmModal('Logout', 'Yakin mau logout? Device ini akan di-unbind.', function(){
+      if(!currentUser) return;
+      const email = currentUser.email;
+      const key = emailKey(email);
+      const lu = sanitizeUsers(localUsers());
+      const i = lu.findIndex(u => u.email.toLowerCase() === email.toLowerCase());
+      if(i >= 0) lu[i].device = null;
+      localUsersSave(lu); users = lu;
+      fbPatch('users/' + key, { device: null }).catch(()=>{});
+      DB.del('fm_session');
+      currentUser = null;
+      $('#appShell').classList.remove('show');
+      $('#authScreen').style.display = 'flex';
+      $('#authScreen').classList.add('show');
+      switchMode('login');
+      toast('Logout berhasil');
+    });
+  };
+
+  // ==================== SAVED NUMBERS ====================
+  function renderSavedNumbers(){
+    const box = $('#savedNumbersBox');
+    if(!box) return;
+    if(!currentUser){ box.innerHTML = ''; return; }
+    const nums = savedNumbersGet(currentUser.email);
+    if(!nums.length){ box.innerHTML = ''; return; }
+    box.innerHTML = nums.map(n =>
+      '<span class="saved-chip" data-num="'+escapeHtml(n)+'">📱 '+escapeHtml(n)+'<span class="x" data-rm="'+escapeHtml(n)+'">✕</span></span>'
+    ).join('');
+    box.querySelectorAll('.saved-chip').forEach(chip => {
+      chip.onclick = function(e){
+        if(e.target.classList.contains('x')) return;
+        const num = chip.dataset.num;
+        const inp = $('#prodWA');
+        if(inp){ inp.value = num; inp.focus(); toast('Nomor dipakai: ' + num); }
+      };
+    });
+    box.querySelectorAll('.x').forEach(x => {
+      x.onclick = function(e){
+        e.stopPropagation();
+        const num = x.dataset.rm;
+        const nums2 = savedNumbersGet(currentUser.email).filter(n => n !== num);
+        savedNumbersSave(currentUser.email, nums2);
+        renderSavedNumbers();
+        toast('Nomor dihapus dari simpanan');
+      };
+    });
+  }
+
+  // ==================== OWNER PRODUCT FORM ====================
+  let productPhotos = [];
+  let photoMode = 'file';
+  let activeSlot = 0;
+
+  $$('#view-product .photo-mode').forEach(b => b.onclick = function(){
+    photoMode = this.dataset.mode;
+    $$('#view-product .photo-mode').forEach(x => x.classList.remove('active'));
+    this.classList.add('active');
+    $('#urlInputRow').classList.toggle('show', photoMode === 'url');
+  });
+
+  $('#addUrlBtn').onclick = function(){
+    const url = $('#urlInput').value.trim();
+    if(!url || !/^https?:\/\//.test(url)){ toast('URL tidak valid'); return; }
+    if(productPhotos.length >= 3){ toast('Maksimal 3 foto'); return; }
+    productPhotos.push(url);
+    $('#urlInput').value = '';
+    renderPhotoSlots();
+  };
+
+  function renderPhotoSlots(){
+    const slots = $$('#photoSlots .photo-slot');
+    slots.forEach((slot, i) => {
+      const url = productPhotos[i];
+      if(url){
+        slot.innerHTML = '<img src="'+escapeHtml(url)+'" onerror="this.style.display=\'none\'"><button type="button" class="rm" data-i="'+i+'">✕</button>';
+      } else {
+        slot.innerHTML = '<span class="ic">＋</span><span>Foto '+(i+1)+'</span>';
+      }
+    });
+    $$('#photoSlots .rm').forEach(b => b.onclick = e => {
+      e.stopPropagation();
+      productPhotos.splice(parseInt(b.dataset.i), 1);
+      renderPhotoSlots();
+    });
+    $$('#photoSlots .photo-slot').forEach((slot, i) => {
+      slot.onclick = function(e){
+        if(e.target.classList.contains('rm')) return;
+        if(productPhotos[i]) return;
+        if(photoMode === 'file'){ activeSlot = i; $('#photoFileInput').click(); }
+        else { toast('Gunakan input URL di atas'); }
+      };
+    });
+  }
+  renderPhotoSlots();
+
+  $('#photoFileInput').onchange = function(e){
+    const f = e.target.files && e.target.files[0];
+    if(!f) return;
+    if(productPhotos.length >= 3){ toast('Maksimal 3 foto'); e.target.value=''; return; }
+    const reader = new FileReader();
+    reader.onload = function(ev){
+      resizeImageDataUrl(ev.target.result, 600, function(resized){
+        productPhotos.push(resized);
+        renderPhotoSlots();
+      });
+    };
+    reader.readAsDataURL(f);
+    e.target.value = '';
+  };
+
+  $('#saveProductBtn').onclick = function(){
+    if(!currentUser || currentUser.role !== 'owner'){ toast('Khusus owner'); return; }
+    const label = $('#prodLabel').value.trim();
+    const price = parseInt($('#prodPrice').value) || 0;
+    const stock = parseInt($('#prodStock').value) || 1;
+    const seller = $('#prodSeller').value.trim() || currentUser.name || 'Admin';
+    const desc = $('#prodDesc').value.trim();
+    const wa = $('#prodWA').value.trim().replace(/\D/g,'');
+
+    if(productPhotos.length < 3){ toast('Minimal 3 foto'); return; }
+    if(!label){ toast('Label wajib diisi'); return; }
+    if(price <= 0){ toast('Harga tidak valid'); return; }
+    if(stock < 1){ toast('Stock minimal 1'); return; }
+    if(!desc){ toast('Deskripsi wajib diisi'); return; }
+    if(!wa || wa.length < 9){ toast('Nomor WA tidak valid'); return; }
+
+    const p = {
+      id: 'P' + Date.now().toString(36) + Math.random().toString(36).slice(2,5),
+      label, price, stock, sold: 0,
+      seller, desc, wa,
+      photos: productPhotos.slice(0,3),
+      owner: currentUser.email.toLowerCase(),
+      created: Date.now()
+    };
+
+    products.unshift(p);
+    localProductsSave(products);
+
+    if($('#saveNumberCheck').checked){
+      const nums = savedNumbersGet(currentUser.email);
+      if(!nums.includes(wa)){ nums.push(wa); savedNumbersSave(currentUser.email, nums); }
+      renderSavedNumbers();
+    }
+
+    resetProductForm();
+    renderProducts(); renderOwnerProducts();
+    toast('Produk disimpan');
+    fbSet('products/' + p.id, p).catch(()=>{});
+  };
+
+  function resetProductForm(){
+    productPhotos = [];
+    $('#prodLabel').value = '';
+    $('#prodPrice').value = '';
+    $('#prodStock').value = '1';
+    $('#prodSeller').value = currentUser ? (currentUser.name || '') : '';
+    $('#prodDesc').value = '';
+    $('#prodWA').value = '';
+    $('#saveNumberCheck').checked = true;
+    renderPhotoSlots();
+  }
+  $('#resetProductBtn').onclick = resetProductForm;
+
+  // ==================== BANNER SETTINGS ====================
+  function saveBannerNow(){
+    if(!currentUser || currentUser.role !== 'owner'){ toast('Khusus owner'); return; }
+    const url = $('#bannerUrlInput').value.trim();
+    if(url && !/^https?:\/\//.test(url)){ toast('URL banner tidak valid'); return; }
+    bannerUrl = url; bannerDirty = true;
+    DB.set(LS_BANNER, bannerUrl);
+    applyBanner();
+    fbSet('config/bannerUrl', bannerUrl).catch(()=>{});
+    toast(url ? 'Banner disimpan' : 'Banner direset');
+  }
+  $('#saveBannerBtn').onclick = saveBannerNow;
+
+  $('#clearBannerBtn').onclick = function(){
+    if(!currentUser || currentUser.role !== 'owner'){ toast('Khusus owner'); return; }
+    bannerUrl = ''; bannerDirty = true;
+    DB.set(LS_BANNER, '');
+    $('#bannerUrlInput').value = '';
+    applyBanner();
+    fbSet('config/bannerUrl', '').catch(()=>{});
+    toast('Banner direset');
+  };
+
+  $('#forgot').onclick = function(e){
+    e.preventDefault();
+    toast('Hubungi CS untuk reset password (demo)');
+  };
+
+  // ==================== PERIODIC SYNC ====================
+  setInterval(function(){
+    if(!currentUser) return;
+    if($('#view-chat').classList.contains('active')){
+      loadChatsFromFB().then(()=> renderChat()).catch(()=>{});
+    }
+    if($('#view-dashboard').classList.contains('active')){
+      loadProductsFromFB().then(()=>{ renderProducts(); if(currentDetailId) renderDetail(currentDetailId); }).catch(()=>{});
+    }
+    if($('#view-product').classList.contains('active')){
+      loadProductsFromFB().then(()=> renderOwnerProducts()).catch(()=>{});
+    }
+  }, 6000);
+
+  // ==================== BOOT ====================
+  seedLocalOwners();
+  products = sanitizeProducts(localProducts());
+  chats = localChats();
+  bannerUrl = DB.get(LS_BANNER, '') || '';
+  applyBanner();
+  seedFirebaseOwners().catch(()=>{});
+  loadBannerFromFB().catch(()=>{});
+
+})();
+</script>
+</body>
+</html>
